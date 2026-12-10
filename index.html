@@ -1,20 +1,2106 @@
-<!DOCTYPE html><html lang="en" class="__variable_c1f240 __variable_30a8c4 light"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/portrait.jpg"/><link rel="stylesheet" href="/_next/static/css/56abf0037e0984c3.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-3245cfdf1eee52f9.js"/><script src="/_next/static/chunks/fd9d1056-00bb33a35b5f8051.js" async=""></script><script src="/_next/static/chunks/23-1349ac4bdc1da115.js" async=""></script><script src="/_next/static/chunks/main-app-de0c0b937572bf88.js" async=""></script><script src="/_next/static/chunks/312-33ee589a42507b33.js" async=""></script><script src="/_next/static/chunks/app/page-abb2942023ef0adc.js" async=""></script><script src="/_next/static/chunks/app/layout-e45cb4c6b0f9aa9d.js" async=""></script><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413"/><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F1EC"/><title>Farzam Sepanta — The race to net zero</title><meta name="description" content="Farzam Sepanta — CEO at Neutra Solutions, PhD in Building Engineering, net-zero transition expert. Field notes from the race to net zero."/><meta name="author" content="Farzam Sepanta"/><meta name="keywords" content="Farzam Sepanta,Neutra Solutions,net zero,decarbonization,building engineering,climate tech,Ottawa"/><meta name="robots" content="index, follow"/><meta property="og:title" content="Farzam Sepanta — The race to net zero"/><meta property="og:description" content="Researcher, educator, and decarbonization expert committed to a net-zero future."/><meta property="og:url" content="https://farzamsepanta.github.io/"/><meta property="og:site_name" content="Farzam Sepanta"/><meta property="og:locale" content="en_CA"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Farzam Sepanta — The race to net zero"/><meta name="twitter:description" content="Researcher, educator, and decarbonization expert committed to a net-zero future."/><script>
-(function () {
-  try {
-    var stored = localStorage.getItem('fs-theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var theme = stored || 'light';
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.classList.add(theme);
-  } catch (e) {}
-  try {
-    var played = sessionStorage.getItem('fs-intro-played-v2') === '1';
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (played || reduce) {
-      document.documentElement.classList.add('intro-skip');
-      // Reveal the hero name immediately if intro is being skipped
-      document.body && document.body.classList.add('is-name-in');
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>Farzam Sepanta — the race to net zero</title>
+  <meta name="description" content="Farzam Sepanta — leading Canada's research on hybrid-work sustainability. Through Neutra Solutions, helping organizations achieve their climate goals." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     Tokens
+     ============================================================ */
+  :root{
+    --black:     #0A0A0A;
+    --ink-warm:  #15100C;        /* text on orange */
+    --orange:    #FF5A1F;
+    --orange-2:  #FF7D4D;
+    --orange-dim:#D6451B;
+    --paper:     #EDEAE2;
+    --cobalt:    #1E3DBE;
+    --cream:     #F4F0E6;
+    --white:     #FAFAFA;
+
+    --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --serif: "Fraunces", Georgia, serif;
+
+    --ease:      cubic-bezier(.22,1,.36,1);
+    --ease-in:   cubic-bezier(.55,0,.75,0);
+    --ease-snap: cubic-bezier(.76,0,.24,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+  html{ height:100%; scroll-behavior:smooth; }
+  body{
+    min-height:100%;
+    font-family: var(--sans);
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img{ display:block; max-width:100%; }
+  button{ font: inherit; color: inherit; background:none; border:0; cursor:pointer; }
+  a{ color: inherit; }
+  *:focus-visible{ outline: 2px solid var(--orange); outline-offset: 3px; }
+
+  .reel{
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+    height: 100svh;
+    scrollbar-width: none;
+  }
+  .reel::-webkit-scrollbar{ display:none; }
+  .scene{
+    position: relative;
+    height: 100svh;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: grid; place-items: center;
+    overflow: hidden;
+    padding: 6vmin;
+  }
+
+  .huge{
+    font-family: var(--sans);
+    font-weight: 900;
+    font-size: clamp(3rem, 14vw, 13rem);
+    line-height: .88;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .huge--tight{ letter-spacing: -0.055em; }
+
+  .skip{
+    position: fixed; top:-200px; left:1rem;
+    background: var(--orange); color: var(--ink-warm);
+    padding: .6rem 1rem; font-weight: 800; z-index: 9999;
+    transition: top .2s;
+  }
+  .skip:focus{ top:1rem; }
+
+  /* ============================================================
+     SCENE 1 — Intro
+     ============================================================ */
+  .scene--1{ background: var(--black); }
+  .s1-stage{ position: absolute; inset:0; display:grid; place-items:center; }
+  .s1-dots{
+    position: absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.08) 1.2px, transparent 1.3px);
+    background-size: 28px 28px; background-position: center;
+    opacity: 0; transition: opacity .6s var(--ease);
+  }
+  .s1 .s1-dots{ opacity:1; }
+  .s1-spark{
+    position: absolute; left: 50%; top: 50%;
+    width: 8px; height: 8px; border-radius: 999px;
+    background: var(--orange);
+    box-shadow: 0 0 24px 6px rgba(255,90,31,.7), 0 0 60px 12px rgba(255,90,31,.25);
+    transform: translate(-50%,-50%) scaleX(0);
+    opacity: 0; transform-origin: 50% 50%;
+  }
+  .s1 .s1-spark{
+    animation: s1-spark-appear .5s var(--ease) .15s forwards,
+               s1-spark-stretch 1.1s var(--ease-snap) .75s forwards,
+               s1-spark-fade .35s var(--ease-in) 2.1s forwards;
+  }
+  @keyframes s1-spark-appear{
+    0%{ opacity:0; transform: translate(-50%,-50%) scale(0); }
+    100%{ opacity:1; transform: translate(-50%,-50%) scale(1); }
+  }
+  @keyframes s1-spark-stretch{
+    0%{ width: 8px; height: 8px; border-radius: 999px; }
+    100%{ width: 80vw; height: 2px; border-radius: 1px;
+          box-shadow: 0 0 40px 2px rgba(255,90,31,.9), 0 0 120px 10px rgba(255,90,31,.4); }
+  }
+  @keyframes s1-spark-fade{ to{ opacity: 0; width: 100vw; } }
+
+  .s1-panel{
+    position: absolute; inset:0; background: var(--orange);
+    transform: translateY(100%); will-change: transform;
+  }
+  .s1 .s1-panel{ animation: s1-cut .18s steps(1,end) 2.25s forwards; }
+  @keyframes s1-cut{ to{ transform: translateY(0); } }
+
+  .s1-title{
+    position: relative; z-index: 2; text-align: center;
+    color: var(--ink-warm);
+    opacity: 0; transform: translateY(14px);
+  }
+  .s1 .s1-title{ animation: s1-title-in .7s var(--ease) 2.45s forwards; }
+  @keyframes s1-title-in{ to{ opacity: 1; transform: translateY(0); } }
+  .s1-title .name{ display:block; }
+
+  .s1-creds{
+    position: relative; z-index: 2;
+    margin-top: 1.6em;
+    display: flex; flex-direction: column; align-items: center;
+    gap: .35em;
+    color: var(--ink-warm);
+    opacity: 0;
+  }
+  .s1 .s1-creds{ animation: s1-creds-in .7s var(--ease) 2.85s forwards; }
+  @keyframes s1-creds-in{ to{ opacity: 1; } }
+  .s1-creds .row{
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(.85rem, 1.4vw, 1.1rem);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .s1-creds .row--sub{
+    font-family: var(--serif); font-style: italic;
+    font-weight: 400;
+    letter-spacing: .02em;
+    text-transform: none;
+    font-size: clamp(.9rem, 1.4vw, 1.1rem);
+    opacity: .82;
+  }
+  .s1-creds .dot-sep{ opacity: .4; margin: 0 .55em; }
+
+  .s1-hint{
+    position: absolute; bottom: 3vh; left:50%;
+    transform: translateX(-50%);
+    color: var(--ink-warm);
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(.85rem, 1.4vw, 1.1rem);
+    opacity: 0; letter-spacing: .02em; pointer-events: none;
+  }
+  .s1 .s1-hint{ animation: s1-hint-in .6s var(--ease) 3.3s forwards; }
+  @keyframes s1-hint-in{ to{ opacity: .85; transform: translate(-50%, -4px); } }
+
+  /* ============================================================
+     SCENE 2 — Running photo: grey → color slider walking across
+     "The Race to Net Zero" overlay
+     ============================================================ */
+  .scene--2photo{ background: var(--black); padding: 0; }
+  .s2p-stage{
+    position: absolute; inset: 0;
+    overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .s2p-img{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 20% center;
+  }
+  .s2p-img--grey{
+    filter: grayscale(100%) contrast(1.05) brightness(.82);
+    z-index: 1;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.1s var(--ease) .15s, transform 2.2s var(--ease) .15s;
+  }
+  .s2p .s2p-img--grey{ opacity: 1; transform: scale(1); }
+
+  .s2p-img--color{
+    filter: contrast(1.05) saturate(1.05);
+    z-index: 2;
+    opacity: 1;
+    /* reveal from left to right as scrubber walks */
+    clip-path: inset(0 100% 0 0);
+    -webkit-clip-path: inset(0 100% 0 0);
+  }
+  .s2p .s2p-img--color{
+    animation: s2p-reveal 2.4s var(--ease) 1.1s forwards;
+  }
+  @keyframes s2p-reveal{
+    0%  { clip-path: inset(0 100% 0 0); -webkit-clip-path: inset(0 100% 0 0); }
+    100%{ clip-path: inset(0 0 0 0);    -webkit-clip-path: inset(0 0 0 0); }
+  }
+
+  /* dark gradient wash over image for text legibility */
+  .s2p-wash{
+    position: absolute; inset: 0; z-index: 3;
+    background:
+      radial-gradient(ellipse at center, rgba(10,10,10,0) 30%, rgba(10,10,10,.55) 85%),
+      linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.15) 50%, rgba(10,10,10,.55) 100%);
+    pointer-events: none;
+  }
+
+  /* The walking scrubber bar */
+  .s2p-scrubber{
+    position: absolute; top: 0; bottom: 0;
+    left: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--orange) 30%, var(--orange) 70%, transparent);
+    box-shadow: 0 0 10px rgba(255,90,31,.7), 0 0 30px rgba(255,90,31,.4);
+    z-index: 4;
+    opacity: 0;
+    transform: translateX(0);
+    will-change: transform, opacity;
+  }
+  .s2p .s2p-scrubber{
+    animation: s2p-scrub 2.4s var(--ease) 1.1s forwards;
+  }
+  @keyframes s2p-scrub{
+    0%  { opacity: 0; transform: translateX(0); }
+    8%  { opacity: 1; }
+    92% { opacity: 1; }
+    100%{ opacity: 0; transform: translateX(100vw); }
+  }
+  .s2p-scrubber::before,
+  .s2p-scrubber::after{
+    content: "";
+    position: absolute; left: 50%; top: 50%;
+    width: 14px; height: 14px; border-radius: 999px;
+    background: var(--orange);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 4px rgba(255,90,31,.25);
+  }
+  .s2p-scrubber::after{
+    width: 32px; height: 32px;
+    background: transparent;
+    border: 1px solid var(--orange);
+    opacity: .6;
+  }
+
+  /* Compact overlay at TOP with shaded panel */
+  .s2p-overlay{
+    position: absolute;
+    left: 0; right: 0; top: clamp(4vmin, 6vmin, 7vmin);
+    z-index: 5;
+    text-align: center;
+    pointer-events: none;
+    padding: 0 6vmin;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .8s var(--ease) 1.4s, transform .8s var(--ease) 1.4s;
+  }
+  .s2p .s2p-overlay{ opacity: 1; transform: translateY(0); }
+
+  .s2p-overlay-inner{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .55em;
+    padding: clamp(.75rem, 1.6vw, 1.1rem) clamp(1.3rem, 2.4vw, 1.9rem);
+    background: linear-gradient(180deg, rgba(10,10,10,.72), rgba(10,10,10,.55));
+    -webkit-backdrop-filter: blur(6px) saturate(1.1);
+            backdrop-filter: blur(6px) saturate(1.1);
+    border-top: 2px solid var(--orange);
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,.55);
+  }
+  .s2p-overlay .top{
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(.6rem, .8vw, .72rem);
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .s2p-overlay .headline{
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(.95rem, 3.3vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin: 0;
+  }
+  .s2p-overlay .headline em{
+    font-family: var(--serif); font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    color: var(--orange);
+    display: inline;
+  }
+
+  /* ============================================================
+     SCENE 3 — Cards from bottom to top
+     ============================================================ */
+  .scene--words{ background: var(--paper); color: var(--ink-warm); }
+  .s3w-stage{ text-align: center; max-width: 1400px; width: 100%; }
+  .s3w-eyebrow{
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    color: var(--orange-dim);
+    margin-bottom: 1.5em;
+    opacity: 0;
+  }
+  .s3w .s3w-eyebrow{ animation: s3w-fade .4s var(--ease) 0s forwards; }
+  @keyframes s3w-fade{ to{ opacity: 1; } }
+
+  .s3w-cards{
+    position: relative;
+    height: 1.2em;
+    line-height: 1.2;
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(3rem, 12vw, 11rem);
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    color: var(--ink-warm);
+    overflow: hidden;
+  }
+  .s3w-cards .card{
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: center;
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  .s3w-cards .card.in{
+    animation: card-rise .22s var(--ease-snap) forwards;
+  }
+  .s3w-cards .card.out{
+    animation: card-exit .22s var(--ease-in) forwards;
+  }
+  @keyframes card-rise{
+    0%  { transform: translateY(100%); opacity: 0; }
+    60% { opacity: 1; }
+    100%{ transform: translateY(0);    opacity: 1; }
+  }
+  @keyframes card-exit{
+    0%  { transform: translateY(0);     opacity: 1; }
+    100%{ transform: translateY(-100%); opacity: 0; }
+  }
+
+  .s3w-final{
+    display: block;
+    margin-top: 1.1em;
+    font-family: var(--serif); font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 4.5vw, 4rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--ink-warm);
+    opacity: 0;
+    transform: translateY(16px);
+    max-width: 22ch;
+    margin-left: auto; margin-right: auto;
+  }
+  .s3w .s3w-final.in{
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  .s3w-final b{
+    font-family: var(--sans); font-style: normal;
+    font-weight: 900; text-transform: uppercase;
+    letter-spacing: -0.03em;
+    color: var(--ink-warm);
+    display: inline;
+  }
+
+  /* ============================================================
+     SCENE 4 — Single sophisticated annotated building
+     ============================================================ */
+  .scene--city{ background: var(--black); color: var(--paper); }
+
+  .s4c-grid-bg{
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,90,31,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,90,31,.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+            mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+    opacity: 0; transition: opacity .8s var(--ease) .2s;
+    z-index: 0;
+  }
+  .s4c .s4c-grid-bg{ opacity: 1; }
+
+  .s4c-dwg{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+  }
+
+  @keyframes s4c-fade{ to{ opacity: 1; } }
+  @keyframes s4c-draw{ to{ stroke-dashoffset: 0; } }
+
+  /* Building faces (tonal) */
+  .s4c-dwg .face-top{   fill: rgba(21,16,12,.55); stroke: none; opacity: 0; }
+  .s4c-dwg .face-front{ fill: rgba(21,16,12,.85); stroke: none; opacity: 0; }
+  .s4c-dwg .face-side{  fill: rgba(21,16,12,.7);  stroke: none; opacity: 0; }
+  .s4c .s4c-dwg .face-top,
+  .s4c .s4c-dwg .face-front,
+  .s4c .s4c-dwg .face-side{ animation: s4c-fade .7s var(--ease) .4s forwards; }
+
+  /* Edges — drawn */
+  .s4c-dwg .edge{
+    fill: none;
+    stroke: var(--cream);
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+  }
+  .s4c .s4c-dwg .edge{ animation: s4c-draw 1.2s var(--ease) var(--d,0s) forwards; }
+
+  /* Ground & hidden lines */
+  .s4c-dwg .ground,
+  .s4c-dwg .hid{
+    stroke: rgba(244,240,230,.32);
+    stroke-width: 0.8;
+    fill: none;
+    stroke-dasharray: 5 4;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .ground{ animation: s4c-fade .6s var(--ease) 1.0s forwards; }
+  .s4c .s4c-dwg .hid{    animation: s4c-fade .6s var(--ease) 1.1s forwards; }
+
+  /* Floor slab lines */
+  .s4c-dwg .floor-line{
+    stroke: rgba(244,240,230,.45);
+    stroke-width: 0.8;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .floor-line{ animation: s4c-fade .5s var(--ease) 1.0s forwards; }
+
+  /* Windows — cobalt-tinted triple-glazed */
+  .s4c-dwg .window{
+    fill: rgba(30,61,190,.42);
+    stroke: var(--cream);
+    stroke-width: 0.9;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .window{ animation: s4c-fade .5s var(--ease) 1.0s forwards; }
+  .s4c-dwg .window-frame{
+    stroke: rgba(244,240,230,.75);
+    stroke-width: 0.5;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .window-frame{ animation: s4c-fade .4s var(--ease) 1.2s forwards; }
+
+  /* Door */
+  .s4c-dwg .door{
+    fill: rgba(21,16,12,.85);
+    stroke: var(--cream);
+    stroke-width: 0.9;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .door{ animation: s4c-fade .5s var(--ease) 1.1s forwards; }
+  .s4c-dwg .door-handle{ fill: var(--orange); opacity: 0; }
+  .s4c .s4c-dwg .door-handle{ animation: s4c-fade .3s var(--ease) 1.3s forwards; }
+
+  /* Rooftop PV panels */
+  .s4c-dwg .pv{
+    fill: rgba(30,61,190,.58);
+    stroke: var(--orange);
+    stroke-width: 0.9;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .pv{ animation: s4c-fade .6s var(--ease) 1.25s forwards; }
+  .s4c-dwg .pv-cell{
+    stroke: rgba(255,90,31,.55);
+    stroke-width: 0.4;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .pv-cell{ animation: s4c-fade .4s var(--ease) 1.4s forwards; }
+
+  /* Heat pump */
+  .s4c-dwg .hp-fan{
+    fill: rgba(10,10,10,.6);
+    stroke: var(--cream);
+    stroke-width: 0.8;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .hp-fan{ animation: s4c-fade .5s var(--ease) 1.25s forwards; }
+  .s4c-dwg .hp-blade{
+    stroke: var(--cream);
+    stroke-width: 0.8;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .hp-blade{ animation: s4c-fade .4s var(--ease) 1.35s forwards; }
+
+  /* Refrigerant line */
+  .s4c-dwg .refrig{
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    opacity: 0;
+  }
+  .s4c .s4c-dwg .refrig{ animation: s4c-fade .5s var(--ease) 1.5s forwards; }
+
+  /* Annotation leader lines */
+  .s4c-dwg .atag-ln{
+    stroke: var(--orange);
+    stroke-width: 1;
+    fill: none;
+    opacity: 0;
+    stroke-dasharray: 220; stroke-dashoffset: 220;
+  }
+  .s4c .s4c-dwg .atag-ln{
+    animation: s4c-draw .6s var(--ease) var(--td,1.5s) forwards,
+               s4c-fade .4s var(--ease) var(--td,1.5s) forwards;
+  }
+  .s4c-dwg .atag rect{
+    fill: rgba(21,16,12,.92);
+    stroke: var(--orange);
+    stroke-width: 1;
+    opacity: 0;
+  }
+  .s4c-dwg .atag text{
+    fill: var(--cream);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    opacity: 0;
+  }
+  .s4c-dwg .atag text.datum{
+    font-weight: 900;
+    font-size: 14px;
+    fill: var(--orange);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .s4c .s4c-dwg .atag rect,
+  .s4c .s4c-dwg .atag text{
+    animation: s4c-fade .4s var(--ease) var(--td,1.7s) forwards;
+  }
+  .s4c-dwg .dot{ fill: var(--orange); opacity: 0; }
+  .s4c .s4c-dwg .dot{ animation: s4c-fade .3s var(--ease) var(--td,1.7s) forwards; }
+
+  /* Headline label */
+  .s4c-label{
+    position: absolute;
+    left: 6vmin; bottom: 6vmin;
+    z-index: 3;
+    opacity: 0; transform: translateY(10px);
+    max-width: min(560px, 46vw);
+  }
+  .s4c .s4c-label{ animation: s4c-label .7s var(--ease) .6s forwards; }
+  @keyframes s4c-label{ to{ opacity: 1; transform: translateY(0); } }
+  .s4c-label .v{
+    display: block; font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 4.4rem);
+    line-height: .95; letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .s4c-label .k{
+    display: block;
+    margin-top: .35em;
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    color: var(--orange);
+    letter-spacing: -.005em;
+  }
+
+  /* Status badge */
+  .s4c-badge{
+    position: absolute;
+    right: 6vmin; top: 6vmin;
+    z-index: 3;
+    padding: .55em 1em;
+    border: 1.5px solid var(--orange);
+    background: rgba(21,16,12,.55);
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(.7rem, 1.1vw, .85rem);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    opacity: 0;
+  }
+  .s4c .s4c-badge{ animation: s4c-label .6s var(--ease) 2.0s forwards; }
+  .s4c-badge::before{
+    content: "";
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--orange);
+    border-radius: 999px;
+    margin-right: .6em;
+    vertical-align: 1px;
+    box-shadow: 0 0 10px var(--orange);
+  }
+
+  /* ============================================================
+     SCENE 5 — Lead the research + 5-tile stat grid
+     ============================================================ */
+  .scene--lead{ background: var(--orange); color: var(--ink-warm); }
+  .s5l-grid{
+    width: 100%; max-width: 1400px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (max-width: 820px){
+    .s5l-grid{ grid-template-columns: 1fr; }
+  }
+  .s5l-headline{
+    font-weight: 900;
+    font-size: clamp(2.4rem, 6.6vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: none;
+    color: var(--ink-warm);
+    opacity: 0; transform: translateY(16px);
+    max-width: 14ch;
+  }
+  .s5l .s5l-headline{
+    animation: s5l-in .9s var(--ease) .1s forwards;
+  }
+  @keyframes s5l-in{ to{ opacity: 1; transform: translateY(0); } }
+  .s5l-headline em{
+    font-family: var(--serif); font-style: italic;
+    font-weight: 500; letter-spacing: -0.02em;
+    display: inline;
+  }
+
+  .s5l-stats{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0;
+    border: 2px solid var(--ink-warm);
+  }
+  .s5l-stat{
+    padding: 1.2rem 1rem 1rem;
+    border: 1px solid rgba(21,16,12,.18);
+    margin: -1px;
+    position: relative;
+    text-align: left;
+  }
+  .s5l-stat .num{
+    display: block;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: .9;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-warm);
+  }
+  .s5l-stat .lbl{
+    display: block;
+    margin-top: .4em;
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(.78rem, 1.1vw, .95rem);
+    color: var(--ink-warm);
+    opacity: .82;
+    line-height: 1.3;
+  }
+
+  /* ============================================================
+     SCENE 6 — Sphere + orbiting thumbnails (B&W → color on hover)
+     ============================================================ */
+  .scene--sphere{ background: var(--black); color: var(--paper); }
+  .s6s-canvas{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+  /* Bottom-left tag */
+  .s6s-tag{
+    position: absolute;
+    left: 6vmin; bottom: 6vmin;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .9s var(--ease) 2.2s, transform .9s var(--ease) 2.2s;
+    max-width: min(520px, 70vw);
+  }
+  .s6s .s6s-tag{ opacity: 1; transform: translateY(0); }
+  .s6s-tag::before{
+    content: "";
+    display: block;
+    width: 2.5em; height: 2px;
+    background: var(--orange);
+    margin-bottom: .7em;
+  }
+  .s6s-tag .v{
+    display: block;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 3.6rem);
+    line-height: .95;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .s6s-tag .k{
+    display: block;
+    margin-top: .4em;
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(.9rem, 1.3vw, 1.1rem);
+    color: var(--orange);
+  }
+
+  .s6s-orbit{
+    position: absolute;
+    left: 50%; top: 50%;
+    width: min(68vmin, 720px); height: min(68vmin, 720px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity .9s var(--ease) 2.3s;
+  }
+  .s6s .s6s-orbit{ opacity: 1; }
+  .s6s-rotor{
+    width: 100%; height: 100%;
+    position: relative;
+    animation: s6s-rotate 60s linear infinite;
+  }
+  @keyframes s6s-rotate{ to{ transform: rotate(360deg); } }
+
+  .s6s-thumb{
+    --size: clamp(66px, 10.5vmin, 100px);
+    position: absolute;
+    width: var(--size); height: var(--size);
+    margin-left: calc(var(--size) / -2);
+    margin-top:  calc(var(--size) / -2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 2px solid var(--orange);
+    background: #1a1309;
+    pointer-events: auto;
+    transition: border-color .3s var(--ease), transform .3s var(--ease);
+  }
+  .s6s-thumb a{
+    display: block; width: 100%; height: 100%;
+    position: relative;
+    text-decoration: none; color: var(--cream);
+  }
+  .s6s-thumb img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1) brightness(.9);
+    transition: filter .35s var(--ease);
+    animation: s6s-counter 60s linear infinite reverse;
+  }
+  .s6s-thumb .lbl{
+    position: absolute;
+    inset: 0;
+    display: grid; place-items: center;
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(.7rem, 1.1vw, .92rem);
+    letter-spacing: .04em;
+    text-align: center;
+    padding: 6px;
+    text-transform: uppercase;
+    color: #9a9a9a;
+    background: linear-gradient(180deg, rgba(21,16,12,.55), rgba(21,16,12,.85));
+    transition: color .35s var(--ease), background .35s var(--ease);
+    animation: s6s-counter 60s linear infinite reverse;
+  }
+  /* Hover: becomes colorful */
+  .s6s-thumb:hover{
+    transform: scale(1.1);
+    border-color: var(--orange-2);
+  }
+  .s6s-thumb:hover img{ filter: grayscale(0%) contrast(1.05) brightness(1); }
+  .s6s-thumb:hover .lbl{
+    color: var(--orange);
+    background: linear-gradient(180deg, rgba(255,90,31,.18), rgba(21,16,12,.6));
+  }
+  @keyframes s6s-counter{ to{ transform: rotate(-360deg); } }
+
+  /* ============================================================
+     SCENE 7 — Platforms grid
+     ============================================================ */
+  .scene--platforms{ background: var(--cream); color: var(--ink-warm); }
+  .s7p-stage{ width: 100%; max-width: 1400px; }
+  .s7p-head{ margin-bottom: 2.5rem; }
+  .s7p-eyebrow{
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    color: var(--orange-dim);
+    margin-bottom: .5em;
+  }
+  .s7p-title{
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+    line-height: .95;
+    letter-spacing: -0.04em;
+    color: var(--ink-warm);
+    opacity: 0; transform: translateY(14px);
+    max-width: 22ch;
+  }
+  .s7p .s7p-title{ animation: s7p-in .7s var(--ease) 0s forwards; }
+  @keyframes s7p-in{ to{ opacity: 1; transform: translateY(0); } }
+  .s7p-title em{
+    font-family: var(--serif); font-style: italic;
+    font-weight: 500; display: inline;
+  }
+
+  .s7p-grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 14px;
+  }
+  @media (max-width: 820px){ .s7p-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px){ .s7p-grid{ grid-template-columns: 1fr; } }
+
+  .s7p-tile{
+    display: block;
+    padding: 1.4rem 1.4rem 1.2rem;
+    border: 1px solid rgba(21,16,12,.14);
+    background: #FBFAF4;
+    text-decoration: none;
+    color: var(--ink-warm);
+    transition: background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
+    opacity: 0; transform: translateY(12px);
+    position: relative;
+  }
+  .s7p .s7p-tile{ animation: s7p-tile-in .55s var(--ease) var(--d,0s) forwards; }
+  @keyframes s7p-tile-in{ to{ opacity: 1; transform: translateY(0); } }
+  .s7p-tile:hover{
+    background: var(--ink-warm); color: var(--cream);
+    border-color: var(--ink-warm);
+    transform: translateY(-2px);
+  }
+  .s7p-tile:hover .s7p-meta{ color: var(--orange); }
+  .s7p-tile:hover .s7p-arrow{ color: var(--orange); }
+  .s7p-tile-top{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+  .s7p-tile-top .s7p-logo{ width: 28px; height: 28px; display: inline-flex; align-items:center; justify-content: center; }
+  .s7p-arrow{ color: var(--ink-warm); opacity: .65; transition: color .3s var(--ease); }
+  .s7p-tile h3{
+    font-weight: 900;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    letter-spacing: -0.02em;
+    margin-bottom: .2em;
+  }
+  .s7p-meta{
+    font-family: var(--serif); font-style: italic;
+    font-size: .95rem;
+    opacity: .78;
+    transition: color .3s var(--ease);
+  }
+
+  /* ============================================================
+     SCENE 8 — Neutra services
+     ============================================================ */
+  .scene--neutra{ background: var(--cobalt); color: var(--white); }
+  .s8n-stage{
+    width: 100%; max-width: 1200px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  @media (max-width: 820px){ .s8n-stage{ grid-template-columns: 1fr; } }
+  .s8n-left{ opacity: 0; transform: translateX(-24px); }
+  .s8n .s8n-left{ animation: s8n-in .7s var(--ease) .1s forwards; }
+  @keyframes s8n-in{ to{ opacity: 1; transform: translateX(0); } }
+
+  .s8n-eyebrow{
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+    opacity: .85; margin-bottom: .4em;
+  }
+  .s8n-title{
+    font-weight: 900;
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    line-height: .92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .s8n-title em{
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    letter-spacing: -0.02em; text-transform: none;
+    display: block;
+  }
+  .s8n-blurb{
+    margin-top: 1.25rem;
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    max-width: 34ch;
+    opacity: .9;
+    line-height: 1.4;
+  }
+  .s8n-url{
+    display: inline-flex; align-items: center; gap: .5em;
+    margin-top: 1.5rem;
+    font-family: var(--sans); font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    font-size: .8rem;
+    border-bottom: 1px solid var(--white);
+    padding-bottom: 3px;
+    text-decoration: none; color: var(--white);
+    transition: color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .s8n-url:hover{ color: var(--orange); border-color: var(--orange); }
+
+  .s8n-card{
+    background: var(--white); color: var(--ink-warm);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: 18px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.45);
+    width: 100%; max-width: 460px; justify-self: center;
+    opacity: 0; transform: translateY(24px) scale(.96);
+    transform-origin: center bottom;
+  }
+  .s8n .s8n-card{ animation: s8n-card .8s var(--ease) .3s forwards; }
+  @keyframes s8n-card{ to{ opacity: 1; transform: translateY(0) scale(1); } }
+  .s8n-card h3{ font-weight: 900; font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: .1rem; }
+  .s8n-card .s8n-sub{ font-family: var(--serif); font-style: italic; font-size: .95rem; color: #555; margin-bottom: 1.2rem; }
+  .s8n-row{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .75rem 0;
+    border-top: 1px solid rgba(0,0,0,.08);
+    font-size: .95rem;
+  }
+  .s8n-row:first-of-type{ border-top: 0; }
+  .s8n-row .lbl{ color: var(--ink-warm); display: flex; align-items: center; gap: .55em; }
+  .s8n-row .lbl .n{
+    font-family: var(--sans); font-weight: 900;
+    font-size: .72rem; color: var(--orange-dim); letter-spacing: .08em;
+  }
+  .s8n-check{
+    width: 24px; height: 24px; border-radius: 999px;
+    background: #efece4;
+    display: inline-grid; place-items: center;
+    transition: background .4s var(--ease);
+  }
+  .s8n-check svg{ opacity: 0; transition: opacity .25s var(--ease); }
+  .s8n-check.on{ background: var(--orange); }
+  .s8n-check.on svg{ opacity: 1; stroke: var(--ink-warm); }
+  .s8n-button{
+    margin-top: 1.25rem; width: 100%;
+    background: var(--ink-warm); color: #fff;
+    border-radius: 999px; padding: .9rem 1.1rem;
+    font-weight: 800; font-size: .95rem;
+    letter-spacing: -0.005em;
+    position: relative; overflow: hidden;
+    transition: background .3s var(--ease);
+    cursor: pointer;
+  }
+  .s8n-button::before{
+    content: ""; position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%; background: var(--orange);
+    transition: width 1.1s var(--ease);
+    z-index: 0;
+  }
+  .s8n-button span{ position: relative; z-index: 1; }
+  .s8n-button.filling::before{ width: 100%; }
+  .s8n-button.done{ background: var(--orange); color: var(--ink-warm); }
+  .s8n-button.done::before{ width: 100%; }
+
+  /* ============================================================
+     SCENE 9 — Ending + big Send Email
+     ============================================================ */
+  .scene--end{ background: var(--orange); color: var(--ink-warm); }
+  .s9e-stage{ position: absolute; inset: 0; display: grid; place-items: center; }
+  .s9e-blob{
+    width: min(68vmin, 720px); height: min(68vmin, 720px);
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+  }
+  .s9e-blob svg{ width: 100%; height: 100%; display: block; overflow: visible; }
+  .s9e-blob path{ fill: var(--ink-warm); transition: d .8s var(--ease); }
+  .s9e-blob.collapse{
+    transform: translate(-50%, -50%) scale(0.04);
+    transition: transform 1s var(--ease);
+  }
+  .s9e-dot{
+    position: absolute; left: 50%; top: 50%;
+    width: 16px; height: 16px; border-radius: 999px;
+    background: var(--ink-warm);
+    box-shadow: 0 0 40px 10px rgba(21,16,12,.35), 0 0 100px 20px rgba(21,16,12,.18);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  .s9e-dot.in{ animation: s9e-dot-in .6s var(--ease) forwards; }
+  @keyframes s9e-dot-in{ to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+
+  .s9e-content{
+    position: relative; z-index: 2;
+    text-align: center;
+    color: var(--ink-warm);
+    display: flex; flex-direction: column; align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.4rem);
+    opacity: 0; transform: translateY(16px);
+  }
+  .s9e-content.in{ animation: s9e-content-in .8s var(--ease) forwards; }
+  @keyframes s9e-content-in{ to{ opacity: 1; transform: translateY(0); } }
+
+  .s9e-content .name{ display: block; }
+
+  .s9e-email{
+    display: inline-flex; align-items: center; gap: .7em;
+    padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1.75rem, 3vw, 2.5rem);
+    background: var(--ink-warm); color: var(--cream);
+    border-radius: 999px;
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    box-shadow: 0 20px 60px -15px rgba(21,16,12,.5);
+    transition: transform .3s var(--ease), background .3s var(--ease), color .3s var(--ease);
+  }
+  .s9e-email:hover{
+    transform: translateY(-3px);
+    background: var(--cream); color: var(--ink-warm);
+  }
+  .s9e-email svg{ transition: transform .3s var(--ease); }
+  .s9e-email:hover svg{ transform: translateX(3px); }
+
+  .s9e-links{
+    position: absolute; bottom: 5vh;
+    left: 50%; transform: translateX(-50%);
+    display: flex; gap: clamp(1rem, 2vw, 2rem);
+    opacity: 0; transition: opacity .6s var(--ease);
+    z-index: 2;
+  }
+  .s9e-links.in{ opacity: 1; }
+  .s9e-links a{
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(.9rem, 1.4vw, 1.1rem);
+    color: var(--ink-warm);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-warm);
+    padding-bottom: 2px;
+    transition: opacity .2s var(--ease);
+  }
+  .s9e-links a:hover{ opacity: .7; }
+
+  /* Progress dots */
+  .progress{
+    position: fixed;
+    right: clamp(.6rem, 2vmin, 1.2rem);
+    top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px;
+    z-index: 50;
+  }
+  .progress button{
+    width: 10px; height: 10px; border-radius: 999px;
+    background: rgba(255,255,255,.3);
+    transition: background .25s var(--ease), transform .25s var(--ease);
+    border: 1px solid transparent;
+  }
+  .progress button[aria-current="true"]{
+    background: var(--orange);
+    transform: scale(1.35);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
     }
-  } catch (e) {}
+    .reel{ scroll-snap-type: none; }
+    .s1 .s1-panel{ transform: translateY(0); }
+    .s2p-img--color{ clip-path: inset(0 0 0 0); -webkit-clip-path: inset(0 0 0 0); }
+    .s2p-img--grey{ opacity: 1; transform: none; }
+    .s3w-final, .s9e-content, .s9e-links{ opacity: 1 !important; transform: none !important; }
+    .s9e-blob{ display: none; }
+    .s9e-dot{ transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#scene-9">Skip to contact</a>
+
+<main class="reel" id="reel" data-scene="1">
+
+  <!-- 1. INTRO (no tagline) --------------------------------- -->
+  <section class="scene scene--1" id="scene-1" data-s="1" aria-label="Introduction">
+    <div class="s1-stage">
+      <div class="s1-dots" aria-hidden="true"></div>
+      <div class="s1-spark" aria-hidden="true"></div>
+      <div class="s1-panel" aria-hidden="true"></div>
+      <h1 class="s1-title">
+        <span class="name huge huge--tight">Farzam<br/>Sepanta</span>
+      </h1>
+      <div class="s1-creds">
+        <span class="row">PhD<span class="dot-sep">·</span>PMP</span>
+        <span class="row row--sub">P.Eng · application under review</span>
+      </div>
+      <span class="s1-hint" aria-hidden="true">scroll ↓</span>
+    </div>
+  </section>
+
+  <!-- 2. RUNNING PHOTO · grey→color scrubber ---------------- -->
+  <section class="scene scene--2photo" id="scene-2" data-s="2" aria-label="The race to net zero">
+    <div class="s2p-stage">
+      <img class="s2p-img s2p-img--grey"  src="portrait.jpg" alt="" />
+      <img class="s2p-img s2p-img--color" src="portrait.jpg" alt="Farzam Sepanta running on an open road in Ottawa" />
+      <div class="s2p-wash"  aria-hidden="true"></div>
+      <div class="s2p-scrubber" aria-hidden="true"></div>
+      <div class="s2p-overlay">
+        <div class="s2p-overlay-inner">
+          <span class="top">on your mark</span>
+          <h2 class="headline">The race to <em>net zero</em>.</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CARDS from bottom → sentence ----------------------- -->
+  <section class="scene scene--words" id="scene-3" data-s="3" aria-label="Mission">
+    <div class="s3w-stage">
+      <div class="s3w-eyebrow">in one line</div>
+      <div class="s3w-cards" id="s3w-cards" aria-live="polite">
+        <span class="card in">sustainability</span>
+      </div>
+      <p class="s3w-final" id="s3w-final">
+        Helping organizations <b>achieve</b> their climate goals.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. BUILDING SCIENCE AND CLIMATE CHANGE — annotated building -->
+  <section class="scene scene--city" id="scene-4" data-s="4" aria-label="Building science and climate change">
+    <div class="s4c-grid-bg" aria-hidden="true"></div>
+    <svg class="s4c-dwg" id="s4c-dwg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="s4c-badge" aria-hidden="true">Net Zero Ready</div>
+    <div class="s4c-label">
+      <span class="v">Building Science and Climate Change</span>
+      <span class="k">at its core.</span>
+    </div>
+  </section>
+
+  <!-- 5. LEAD THE RESEARCH + 5 stat tiles ------------------- -->
+  <section class="scene scene--lead" id="scene-5" data-s="5" aria-label="Research impact">
+    <div class="s5l-grid">
+      <div class="s5l-left">
+        <h2 class="s5l-headline">
+          I led Canada's research on <em>hybrid-work sustainability</em>.
+        </h2>
+      </div>
+      <div class="s5l-stats" aria-label="Research statistics">
+        <div class="s5l-stat"><span class="num" data-count="700" data-suffix="+">0</span><span class="lbl">citations</span></div>
+        <div class="s5l-stat"><span class="num" data-count="22"  data-suffix="+">0</span><span class="lbl">peer-reviewed publications</span></div>
+        <div class="s5l-stat"><span class="num" data-count="15"  data-suffix="+">0</span><span class="lbl">media appearances</span></div>
+        <div class="s5l-stat"><span class="num" data-count="20"  data-suffix="+">0</span><span class="lbl">clients served</span></div>
+        <div class="s5l-stat"><span class="num" data-count="3"   data-suffix="+">0</span><span class="lbl">op-eds published</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SPHERE + orbiting thumbnails (B&W → color hover) --- -->
+  <section class="scene scene--sphere" id="scene-6" data-s="6" aria-label="Peer-reviewed research">
+    <canvas class="s6s-canvas" id="s6s-canvas"></canvas>
+    <div class="s6s-tag">
+      <span class="v">Media Appearances</span>
+      <span class="k">tap any to open the clip.</span>
+    </div>
+    <div class="s6s-orbit" aria-hidden="true">
+      <div class="s6s-rotor" id="s6s-rotor"></div>
+    </div>
+  </section>
+
+  <!-- 7. PLATFORMS GRID (no subtitle) ----------------------- -->
+  <section class="scene scene--platforms" id="scene-7" data-s="7" aria-label="Elsewhere online">
+    <div class="s7p-stage">
+      <div class="s7p-head">
+        <div class="s7p-eyebrow">elsewhere</div>
+        <h2 class="s7p-title">Follow the work<br/><em>wherever</em> you read it.</h2>
+      </div>
+      <div class="s7p-grid">
+        <a class="s7p-tile" style="--d:0s"   href="https://scholar.google.com/citations?user=2Ut5XB0AAAAJ" target="_blank" rel="noopener">
+          <div class="s7p-tile-top">
+            <span class="s7p-logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 14l-8.5-5.5L12 3l8.5 5.5L12 14zM12 15.5L4 10.3V18l8 5 8-5v-7.7L12 15.5z"/></svg></span>
+            <span class="s7p-arrow">↗</span>
+          </div>
+          <h3>Google Scholar</h3>
+          <p class="s7p-meta">peer-reviewed publications &amp; citations</p>
+        </a>
+        <a class="s7p-tile" style="--d:.08s" href="https://www.youtube.com/@FarzamSepanta" target="_blank" rel="noopener">
+          <div class="s7p-tile-top">
+            <span class="s7p-logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></span>
+            <span class="s7p-arrow">↗</span>
+          </div>
+          <h3>YouTube</h3>
+          <p class="s7p-meta">talks, explainers &amp; building-science tutorials</p>
+        </a>
+        <a class="s7p-tile" style="--d:.16s" href="https://www.linkedin.com/in/farzam-sepanta-0277a421a/" target="_blank" rel="noopener">
+          <div class="s7p-tile-top">
+            <span class="s7p-logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9h3v10zM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM19 19h-3v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V19h-3V9h2.9v1.3h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.7 2 3.7 4.7V19z"/></svg></span>
+            <span class="s7p-arrow">↗</span>
+          </div>
+          <h3>LinkedIn</h3>
+          <p class="s7p-meta">professional network &amp; updates</p>
+        </a>
+        <a class="s7p-tile" style="--d:.24s" href="https://neutrasolutions.ai/" target="_blank" rel="noopener">
+          <div class="s7p-tile-top">
+            <span class="s7p-logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12h-6v-7h-4v7H4z"/></svg></span>
+            <span class="s7p-arrow">↗</span>
+          </div>
+          <h3>Neutra Solutions</h3>
+          <p class="s7p-meta">the consulting vehicle · net zero, ESG, GRESB</p>
+        </a>
+        <a class="s7p-tile" style="--d:.32s" href="https://theconversation.com/profiles/farzam-sepanta-1393770/articles" target="_blank" rel="noopener">
+          <div class="s7p-tile-top">
+            <span class="s7p-logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg></span>
+            <span class="s7p-arrow">↗</span>
+          </div>
+          <h3>The Conversation</h3>
+          <p class="s7p-meta">long-form essays for general audiences</p>
+        </a>
+        <a class="s7p-tile" style="--d:.4s"  href="https://www.scientificamerican.com/article/smart-tech-would-make-your-office-building-greener/" target="_blank" rel="noopener">
+          <div class="s7p-tile-top">
+            <span class="s7p-logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            <span class="s7p-arrow">↗</span>
+          </div>
+          <h3>Scientific American</h3>
+          <p class="s7p-meta">published article · smart tech for greener offices</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. NEUTRA services (blurb em-dash → period) ----------- -->
+  <section class="scene scene--neutra" id="scene-8" data-s="8" aria-label="Neutra Solutions">
+    <div class="s8n-stage">
+      <div class="s8n-left">
+        <div class="s8n-eyebrow">ventures</div>
+        <h2 class="s8n-title">
+          Neutra
+          <em>solutions.</em>
+        </h2>
+        <p class="s8n-blurb">
+          Better buildings. Smarter investments. Where the research meets clients. Net-zero buildings, community energy transition, ESG reporting and GRESB submissions, engineered and measured.
+        </p>
+        <a class="s8n-url" href="https://neutrasolutions.ai/" target="_blank" rel="noopener">
+          neutrasolutions.ai
+          <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg>
+        </a>
+      </div>
+      <div class="s8n-card" role="img" aria-label="Neutra Solutions services preview">
+        <h3>Four services</h3>
+        <p class="s8n-sub">pick any. we deliver.</p>
+        <div class="s8n-row">
+          <span class="lbl"><span class="n">01</span> Net Zero Building</span>
+          <span class="s8n-check" id="c1" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg>
+          </span>
+        </div>
+        <div class="s8n-row">
+          <span class="lbl"><span class="n">02</span> Community Energy Transition</span>
+          <span class="s8n-check" id="c2" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg>
+          </span>
+        </div>
+        <div class="s8n-row">
+          <span class="lbl"><span class="n">03</span> ESG Reporting</span>
+          <span class="s8n-check" id="c3" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg>
+          </span>
+        </div>
+        <div class="s8n-row">
+          <span class="lbl"><span class="n">04</span> GRESB Assessment</span>
+          <span class="s8n-check" id="c4" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg>
+          </span>
+        </div>
+        <button class="s8n-button" id="s8n-btn" type="button" onclick="window.open('https://neutrasolutions.ai/','_blank','noopener')">
+          <span>Visit neutrasolutions.ai →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ENDING — big SEND EMAIL button --------------------- -->
+  <section class="scene scene--end" id="scene-9" data-s="9" aria-label="Contact">
+    <div class="s9e-stage">
+      <div class="s9e-blob" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid meet">
+          <path id="blob-path" d=""></path>
+        </svg>
+      </div>
+      <span class="s9e-dot" aria-hidden="true"></span>
+      <div class="s9e-content">
+        <h2 class="huge huge--tight name">Let's talk.</h2>
+        <a class="s9e-email" href="mailto:FarzamSepanta@NeutraSolutions.ai">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+            <path d="m22 8-10 7L2 8"/>
+          </svg>
+          Send email
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="s9e-links" aria-label="Elsewhere">
+      <a href="https://neutrasolutions.ai/" target="_blank" rel="noopener">neutra</a>
+      <a href="https://scholar.google.com/citations?user=2Ut5XB0AAAAJ" target="_blank" rel="noopener">scholar</a>
+      <a href="https://www.linkedin.com/in/farzam-sepanta-0277a421a/" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://www.youtube.com/@FarzamSepanta" target="_blank" rel="noopener">youtube</a>
+    </nav>
+  </section>
+
+</main>
+
+<nav class="progress" aria-label="Scene progress" id="progress">
+  <button type="button" data-goto="1" aria-label="Scene 1"></button>
+  <button type="button" data-goto="2" aria-label="Scene 2"></button>
+  <button type="button" data-goto="3" aria-label="Scene 3"></button>
+  <button type="button" data-goto="4" aria-label="Scene 4"></button>
+  <button type="button" data-goto="5" aria-label="Scene 5"></button>
+  <button type="button" data-goto="6" aria-label="Scene 6"></button>
+  <button type="button" data-goto="7" aria-label="Scene 7"></button>
+  <button type="button" data-goto="8" aria-label="Scene 8"></button>
+  <button type="button" data-goto="9" aria-label="Scene 9"></button>
+</nav>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Scene presence ---------- */
+const reel = document.getElementById('reel');
+const scenes = document.querySelectorAll('.scene');
+const progressDots = document.querySelectorAll('.progress button');
+
+const CLS = {
+  1:'s1', 2:'s2p', 3:'s3w', 4:'s4c', 5:'s5l', 6:'s6s', 7:'s7p', 8:'s8n', 9:'s9e',
+};
+function setCurrent(n){
+  reel.dataset.scene = n;
+  progressDots.forEach(b =>
+    b.setAttribute('aria-current', b.dataset.goto === String(n) ? 'true' : 'false')
+  );
+}
+progressDots.forEach(b => b.addEventListener('click', () => {
+  const el = document.getElementById('scene-' + b.dataset.goto);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+
+const presenceIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const n = e.target.dataset.s;
+    const cls = CLS[n];
+    if (e.isIntersecting && e.intersectionRatio >= 0.55){
+      e.target.classList.add(cls);
+      setCurrent(n);
+    } else if (e.intersectionRatio < 0.1){
+      e.target.classList.remove(cls);
+    }
+  });
+}, { threshold: [0, 0.1, 0.55, 1] });
+scenes.forEach(s => presenceIO.observe(s));
+
+requestAnimationFrame(() => {
+  document.getElementById('scene-1').classList.add('s1');
+  setCurrent(1);
+});
+
+
+/* ============================================================
+   SCENE 3 — card stack from bottom
+   ============================================================ */
+(() => {
+  const WORDS = [
+    'sustainability',
+    'decarbonization',
+    'net zero',
+    'climate',
+    'policy',
+    'energy',
+    'emissions',
+    'buildings',
+    'resilience',
+    'research',
+  ];
+  const stack = document.getElementById('s3w-cards');
+  const final = document.getElementById('s3w-final');
+  const section = document.getElementById('scene-3');
+  let running = false;
+
+  function reset(){
+    running = false;
+    stack.innerHTML = '<span class="card in">sustainability</span>';
+    final.classList.remove('in');
+  }
+
+  function play(){
+    if (running) return;
+    running = true;
+    stack.innerHTML = '';
+    final.classList.remove('in');
+    let i = 0;
+    const STEP = 340; // ms per card (rise 220 + hold overlap)
+
+    const step = () => {
+      // Exit previous
+      const prev = stack.querySelector('.card.in');
+      if (prev){
+        prev.classList.remove('in');
+        prev.classList.add('out');
+        setTimeout(() => prev.remove(), 240);
+      }
+      if (i < WORDS.length){
+        const c = document.createElement('span');
+        c.className = 'card';
+        c.textContent = WORDS[i];
+        stack.appendChild(c);
+        requestAnimationFrame(() => c.classList.add('in'));
+        i++;
+        setTimeout(step, STEP);
+      } else {
+        // Final sentence
+        setTimeout(() => {
+          const live = stack.querySelector('.card.in');
+          if (live){
+            live.classList.remove('in');
+            live.classList.add('out');
+            setTimeout(() => live.remove(), 240);
+          }
+          setTimeout(() => {
+            final.classList.add('in');
+            running = false;
+          }, 260);
+        }, 200);
+      }
+    };
+    step();
+  }
+
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.55) play();
+      else if (e.intersectionRatio < 0.1) reset();
+    });
+  }, { threshold: [0, 0.1, 0.55] }).observe(section);
 })();
-</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Farzam Sepanta","jobTitle":"CEO at Neutra Solutions Inc.","url":"https://farzamsepanta.github.io","sameAs":["https://scholar.google.com/citations?user=2Ut5XB0AAAAJ","https://www.linkedin.com/in/farzam-sepanta-0277a421a/","https://www.youtube.com/@FarzamSepanta"],"description":"Researcher and decarbonization expert working on the net-zero transition.","alumniOf":{"@type":"CollegeOrUniversity","name":"Carleton University"},"knowsAbout":["Net-zero transition","Building engineering","Decarbonization","Climate change mitigation","Energy modelling","Life cycle assessment"],"homeLocation":{"@type":"Place","name":"Ottawa, Canada"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Neutra Solutions Inc.","founder":{"@type":"Person","name":"Farzam Sepanta"},"url":"https://farzamsepanta.github.io/#neutra","description":"Net-zero transition consulting and analytics for buildings, portfolios, and policy."}</script><script src="/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body><a class="skip-link" href="#main">Skip to content</a><div class="intro" role="status" aria-live="polite" aria-label="Loading" style="opacity:0"><div class="intro-photo" aria-hidden="true" style="opacity:0;transform:scale(1.04)"><img src="/portrait.jpg" alt=""/></div><div class="intro-veil" aria-hidden="true"></div><div class="intro-fieldgrid" aria-hidden="true"></div><div class="intro-eyebrow" aria-hidden="true" style="opacity:0;transform:translateY(-8px)"><span class="intro-eyebrow-dot"></span><span>FIELD NOTES · LOADING · <!-- -->0<!-- -->%</span></div><div class="intro-name font-display-vf text-display-xl font-light leading-[0.9] tracking-tight" style="transform-origin:top left;opacity:0;transform:translateY(28px)">Farzam Sepanta</div><div class="intro-foot" aria-hidden="true" style="opacity:0;transform:translateY(8px)"><span class="intro-caption">Initializing<!-- -->…</span><div class="intro-bar"><div class="intro-bar-fill" style="transform:scaleX(0)"></div></div><span class="intro-coords">45.4215° N · 75.6972° W</span></div></div><header class="fixed inset-x-0 top-0 z-40 transition-colors duration-300 bg-transparent" role="banner"><div class="container py-3 md:py-4 flex items-center gap-4"><a href="#top" class="font-sans text-[0.9rem] tracking-[-0.02em] text-ink font-semibold" aria-label="Farzam Sepanta — top of page">Farzam Sepanta</a><nav aria-label="Primary" class="flex-1 hidden md:flex justify-center"><ul class="flex items-center gap-6"><li><a href="#about" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite hover:text-ink transition-colors py-1">About</a></li><li><a href="#work" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite hover:text-ink transition-colors py-1">Work</a></li><li><a href="#selected" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite hover:text-ink transition-colors py-1">Writing</a></li><li><a href="#press" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite hover:text-ink transition-colors py-1">Press</a></li></ul></nav><div class="flex items-center gap-3 ml-auto md:ml-0 flex-shrink-0"><button type="button" aria-label="Switch to dark mode" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite hover:text-ink transition-colors px-3 py-1 border border-rule rounded-full">☀<!-- --> <span class="hidden sm:inline">Light</span></button><a href="#connect" class="inline-flex items-center gap-2 px-4 py-2 bg-ink hover:bg-accent text-paper font-mono text-[0.68rem] uppercase tracking-[0.14em] rounded-full transition-colors">Connect</a></div></div></header><main id="main"><section id="top" aria-labelledby="hero-title" class="relative"><div class="container pt-28 md:pt-36 pb-16 md:pb-28"><div class="grid gap-10 md:gap-14 md:grid-cols-12 items-center"><div class="md:col-span-7 lg:col-span-7"><p class="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-graphite mb-6">Farzam Sepanta</p><h1 id="hero-title" class="hero-name display display--xl max-w-[18ch]">Decarbonization research, translated into action.</h1><p class="mt-8 text-lg md:text-xl text-ink-2 max-w-[48ch] leading-relaxed">Researcher and consultant working with building owners, investors and governments on the net-zero transition.</p><div class="mt-10 flex flex-wrap items-center gap-6"><a href="#connect" class="inline-flex items-center gap-3 px-5 py-3 bg-ink hover:bg-accent text-paper font-mono text-[0.72rem] uppercase tracking-[0.14em] rounded-full transition-colors">Get in touch<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a><a href="#work" class="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">See the work →</a></div></div><figure class="md:col-span-5 lg:col-span-5 relative border border-rule bg-sheet overflow-hidden"><img src="/portrait.jpg" alt="Farzam Sepanta running on an open road in Ottawa" fetchPriority="high" decoding="async" class="w-full h-[48vh] md:h-[62vh] object-cover object-[18%_center]"/></figure></div></div></section><section id="about" aria-labelledby="about-title" class="relative border-t border-rule bg-paper"><div class="container py-20 md:py-28"><p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6">About</p><div class="max-w-3xl"><h2 id="about-title" class="display display--lg">A practitioner who translates research into policy, buildings, and public conversation.</h2></div><div class="max-w-prose mt-8 space-y-5 text-ink-2 text-lg leading-relaxed"><p>I&#x27;m a decarbonization researcher based in Ottawa. I led the federal analysis on the sustainability of hybrid work for the Government of Canada, and my publications sit across building science, energy modelling, and workplace behaviour.</p><p>Through <a href="https://neutrasolutions.ai/" target="_blank" rel="noopener noreferrer" class="text-ink underline decoration-accent underline-offset-4 hover:text-accent transition-colors">Neutra Solutions</a>, I help building owners, investors and municipalities cut emissions and report the results with confidence. I also write and speak for non-specialist audiences about the work.</p></div></div></section><section id="work" aria-labelledby="work-title" class="relative border-t border-rule bg-sheet"><div class="container py-20 md:py-28"><div class="grid gap-12 md:gap-16 md:grid-cols-12 md:items-start"><div class="md:col-span-7"><p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6">The practice</p><div><h2 id="work-title" class="display display--lg mb-10 max-w-[18ch]">Four ways the work shows up.</h2></div><ol class="border-t border-rule"><li class="border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute">01</span><div class="col-span-10 md:col-span-11"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink">Net-zero planning</h3><p class="mt-1 text-base text-graphite leading-relaxed max-w-prose">Pathways for portfolios, campuses and cities — assessed, priced and sequenced with NPV at the core.</p></div></li><li class="border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute">02</span><div class="col-span-10 md:col-span-11"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink">Hybrid-work emissions</h3><p class="mt-1 text-base text-graphite leading-relaxed max-w-prose">The federal baseline quantifying the net GHG impact of hybrid work across workplaces and homes.</p></div></li><li class="border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute">03</span><div class="col-span-10 md:col-span-11"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink">Building science &amp; LCA</h3><p class="mt-1 text-base text-graphite leading-relaxed max-w-prose">Whole-life carbon, operational pathways, and post-occupancy evaluation.</p></div></li><li class="border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute">04</span><div class="col-span-10 md:col-span-11"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink">Public writing &amp; speaking</h3><p class="mt-1 text-base text-graphite leading-relaxed max-w-prose">Translating climate research for policy makers, investors and the public.</p></div></li></ol></div><aside class="md:col-span-5 md:sticky md:top-24"><div class="border border-rule bg-paper p-7 md:p-9"><p class="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent mb-3">Consulting vehicle</p><h3 class="display display--md mb-3">Neutra Solutions</h3><p class="text-ink-2 leading-relaxed mb-6">Where this work meets clients. Net-zero building assessments, community energy transition plans, ESG reporting, and GRESB submissions — engineered, priced and measured.</p><a href="https://neutrasolutions.ai/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink hover:text-accent border-b border-ink hover:border-accent pb-0.5 transition-colors">neutrasolutions.ai<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a></div></aside></div></div></section><section id="trajectory" aria-labelledby="trajectory-title" class="relative overflow-hidden border-t border-rule bg-sheet"><div class="container py-20 md:py-28"><p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6">Trajectory</p><div class="grid gap-6 md:grid-cols-12 md:items-end"><h2 id="trajectory-title" class="md:col-span-8 display display--lg max-w-[18ch]">The race to 2050, in checkpoints.</h2><p class="md:col-span-4 text-ink-2 max-w-prose">Scroll the line. Every checkpoint is a year, a target, and a body of work.</p></div></div><div class="relative h-screen flex flex-col justify-center"><div class="relative h-px w-full bg-rule"><div aria-hidden="true" class="absolute inset-0 origin-left" style="background:linear-gradient(90deg, var(--accent) 0%, var(--accent-line) 100%);box-shadow:0 0 10px rgba(237, 136, 6, 0.55)"></div><div class="absolute inset-0 flex justify-between px-[5vw] md:px-[10vw]"><div class="relative -translate-x-1/2"><div class="absolute left-1/2 -translate-x-1/2 -top-2 w-px h-5 bg-[var(--accent)]"></div><span aria-hidden="true" class="absolute left-1/2 -translate-x-1/2 top-5 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-mute">2026</span></div><div class="relative -translate-x-1/2"><div class="absolute left-1/2 -translate-x-1/2 -top-2 w-px h-5 bg-[var(--accent)]"></div><span aria-hidden="true" class="absolute left-1/2 -translate-x-1/2 top-5 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-mute">2030</span></div><div class="relative -translate-x-1/2"><div class="absolute left-1/2 -translate-x-1/2 -top-2 w-px h-5 bg-[var(--accent)]"></div><span aria-hidden="true" class="absolute left-1/2 -translate-x-1/2 top-5 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-mute">2040</span></div><div class="relative -translate-x-1/2"><div class="absolute left-1/2 -translate-x-1/2 -top-2 w-px h-5 bg-[var(--accent)]"></div><span aria-hidden="true" class="absolute left-1/2 -translate-x-1/2 top-5 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-mute">2050</span></div></div></div><div class="absolute inset-0 flex items-center pointer-events-none"><div class="flex items-center gap-6 md:gap-10 px-[5vw] md:px-[10vw] w-max will-change-transform"><article class="relative w-[88vw] sm:w-[60vw] md:w-[40vw] lg:w-[32vw] max-w-md p-6 md:p-8 border border-rule bg-paper shadow-cta pointer-events-auto"><header class="flex items-baseline justify-between mb-4"><span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent">Now</span><span class="display display--md tabular-nums">2026</span></header><h3 class="display display--md text-xl md:text-2xl mb-3 leading-tight">Baseline established</h3><p class="text-sm text-ink-2 leading-relaxed">Government of Canada hybrid-work emissions baseline published; building-occupancy data feeds operational pathways for federal portfolios.</p></article><article class="relative w-[88vw] sm:w-[60vw] md:w-[40vw] lg:w-[32vw] max-w-md p-6 md:p-8 border border-rule bg-paper shadow-cta pointer-events-auto"><header class="flex items-baseline justify-between mb-4"><span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent">Interim target</span><span class="display display--md tabular-nums">2030</span></header><h3 class="display display--md text-xl md:text-2xl mb-3 leading-tight">40–45% reduction</h3><p class="text-sm text-ink-2 leading-relaxed">Canada&#x27;s 2030 emissions reduction target. Building stock electrification, grid decarbonization, and behaviour-aware operations carry the load.</p><p class="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-mute">Source · <!-- -->Canada — 2030 Emissions Reduction Plan (ECCC).</p></article><article class="relative w-[88vw] sm:w-[60vw] md:w-[40vw] lg:w-[32vw] max-w-md p-6 md:p-8 border border-rule bg-paper shadow-cta pointer-events-auto"><header class="flex items-baseline justify-between mb-4"><span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent">Inflection</span><span class="display display--md tabular-nums">2040</span></header><h3 class="display display--md text-xl md:text-2xl mb-3 leading-tight">Whole-life carbon native</h3><p class="text-sm text-ink-2 leading-relaxed">Embodied carbon counts as much as operational. Renovation supplants demolition. Post-occupancy evaluation becomes standard practice.</p></article><article class="relative w-[88vw] sm:w-[60vw] md:w-[40vw] lg:w-[32vw] max-w-md p-6 md:p-8 border border-rule bg-paper shadow-cta pointer-events-auto"><header class="flex items-baseline justify-between mb-4"><span class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-accent">Net Zero</span><span class="display display--md tabular-nums">2050</span></header><h3 class="display display--md text-xl md:text-2xl mb-3 leading-tight">Net-zero economy</h3><p class="text-sm text-ink-2 leading-relaxed">Net-zero across federal, provincial, and municipal portfolios. The race continues — net-zero is a checkpoint, not a finish line.</p></article></div></div></div></section><section id="selected" aria-labelledby="selected-title" class="relative border-t border-rule bg-paper"><div class="container py-20 md:py-28"><div class="flex flex-wrap items-end justify-between gap-6 mb-10"><div><p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6">Selected work</p><div><h2 id="selected-title" class="display display--lg max-w-[20ch]">Recent publications, essays and talks.</h2></div></div><div class="flex gap-1 border border-rule p-1 rounded-full bg-sheet"><button type="button" class="px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] rounded-full transition-colors bg-ink text-paper" aria-pressed="true">All</button><button type="button" class="px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] rounded-full transition-colors text-graphite hover:text-ink" aria-pressed="false">Research</button><button type="button" class="px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] rounded-full transition-colors text-graphite hover:text-ink" aria-pressed="false">Essay</button><button type="button" class="px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.14em] rounded-full transition-colors text-graphite hover:text-ink" aria-pressed="false">Video</button></div></div><ol class="border-t border-rule"><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2025</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Research</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">Quantitative assessment of energy and emissions impacts of teleworking on the four domains of homes, offices, transportation, and the internet</h3><p class="mt-1 text-sm text-graphite">Carleton University · F. Sepanta</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2025</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Essay</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">How virtual reality technologies are shaping an inclusive future for architecture</h3><p class="mt-1 text-sm text-graphite">The Conversation · 6 min</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2024</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Research</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">Quantifying the net impact of hybrid work on greenhouse gas emissions associated with workplace and residential energy consumption</h3><p class="mt-1 text-sm text-graphite">Carleton University · Government of Canada · F. Sepanta, M. Sirati, W. O&#x27;Brien</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2024</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Research</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">Sustainability of telework: Systematic quantification of the impact of teleworking on the energy use and emissions of offices and homes</h3><p class="mt-1 text-sm text-graphite">Journal of Building Engineering · F. Sepanta, M. Sirati, W. O&#x27;Brien</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2024</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Research</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">Simulating the impact and policy implications of telework on home energy use and emissions in Canada</h3><p class="mt-1 text-sm text-graphite">Science and Technology for the Built Environment · M. Sirati, F. Sepanta, W. O&#x27;Brien, C.A. Cruickshank</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2024</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Essay</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">Smart Tech Would Make Your Office Greener</h3><p class="mt-1 text-sm text-graphite">Scientific American · 7 min</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2024</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Video</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">Does working from home reduce emissions? Yes — but it depends.</h3><p class="mt-1 text-sm text-graphite">YouTube · 22:38</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li><li class="border-b border-rule"><button type="button" class="group w-full text-left py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline"><span class="col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute pt-1">2023</span><span class="col-span-10 md:col-span-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent pt-1">Essay</span><div class="col-span-12 md:col-span-7 min-w-0"><h3 class="font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">Artificial intelligence can support architects but lacks empathy and ethics</h3><p class="mt-1 text-sm text-graphite">The Conversation · 5 min</p></div><span class="col-span-12 md:col-span-2 md:justify-self-end font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite group-hover:text-accent group-hover:translate-x-1 transition-all">Open →</span></button></li></ol><div class="mt-10 flex flex-wrap gap-6 text-sm"><a href="https://scholar.google.com/citations?user=2Ut5XB0AAAAJ" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">All publications on Scholar ↗</a><a href="https://theconversation.com/profiles/farzam-sepanta-1393770/articles" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">All essays on The Conversation ↗</a><a href="https://www.youtube.com/@FarzamSepanta" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">All videos on YouTube ↗</a></div></div></section><section id="press" aria-labelledby="press-title" class="relative border-t border-rule bg-sheet"><div class="container py-20 md:py-28"><div class="flex flex-wrap items-end justify-between gap-6 mb-10"><div><p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6">In the press</p><div><h2 id="press-title" class="display display--lg max-w-[18ch]">Featured on broadcast, radio and print.</h2></div></div><button type="button" class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink hover:text-accent border-b border-ink hover:border-accent pb-0.5 transition-colors">View all <!-- -->17<!-- --> appearances<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button></div><ol class="grid gap-px bg-rule border border-rule md:grid-cols-5"><li class="bg-paper p-6 md:p-7 flex flex-col gap-3 min-h-[180px]"><span class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">TV</span><h3 class="font-sans font-medium text-base leading-tight tracking-[-0.015em] text-ink">CBC News</h3><p class="text-sm text-graphite leading-relaxed flex-1">One-on-one TV interview with Omar Dabaghi-Pacheco</p><a href="https://www.cbc.ca/player/play/2305733699613" target="_blank" rel="noopener noreferrer" class="mt-auto font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors self-start">Watch / Listen →</a></li><li class="bg-paper p-6 md:p-7 flex flex-col gap-3 min-h-[180px]"><span class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">TV</span><h3 class="font-sans font-medium text-base leading-tight tracking-[-0.015em] text-ink">The National (CBC)</h3><p class="text-sm text-graphite leading-relaxed flex-1">Extended coverage on telework research</p><a href="https://www.cbc.ca/player/play/video/1.7119763" target="_blank" rel="noopener noreferrer" class="mt-auto font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors self-start">Watch / Listen →</a></li><li class="bg-paper p-6 md:p-7 flex flex-col gap-3 min-h-[180px]"><span class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">Print</span><h3 class="font-sans font-medium text-base leading-tight tracking-[-0.015em] text-ink">CTV News</h3><p class="text-sm text-graphite leading-relaxed flex-1">Benefits of hybrid work models</p><a href="https://www.ctvnews.ca/mobile/canada/as-federal-workers-fight-office-mandate-study-finds-remote-work-has-climate-benefits-1.7084285" target="_blank" rel="noopener noreferrer" class="mt-auto font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors self-start">Watch / Listen →</a></li><li class="bg-paper p-6 md:p-7 flex flex-col gap-3 min-h-[180px]"><span class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">Print</span><h3 class="font-sans font-medium text-base leading-tight tracking-[-0.015em] text-ink">Financial Post</h3><p class="text-sm text-graphite leading-relaxed flex-1">Featured coverage on telework research</p><a href="https://financialpost.com/fp-work/working-from-home-dark-side-research" target="_blank" rel="noopener noreferrer" class="mt-auto font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors self-start">Watch / Listen →</a></li><li class="bg-paper p-6 md:p-7 flex flex-col gap-3 min-h-[180px]"><span class="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-accent">Podcast</span><h3 class="font-sans font-medium text-base leading-tight tracking-[-0.015em] text-ink">Energy Talks with Markham Hislop</h3><p class="text-sm text-graphite leading-relaxed flex-1">Working from home really does cut greenhouse gas emissions</p><a href="https://podcasts.apple.com/sg/podcast/working-from-home-really-does-cut-greenhouse-gas-emissions/id1534771882?i=1000675449577" target="_blank" rel="noopener noreferrer" class="mt-auto font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors self-start">Watch / Listen →</a></li></ol></div></section><section id="connect" aria-labelledby="connect-title" class="relative border-t border-rule bg-paper"><div class="container py-20 md:py-28"><p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6">Let&#x27;s talk</p><div class="grid gap-12 md:gap-16 md:grid-cols-12"><div class="md:col-span-5"><div><h2 id="connect-title" class="display display--lg max-w-[18ch]">Consulting, speaking, research, or a story.</h2></div><p class="mt-6 text-ink-2 leading-relaxed max-w-prose">Replies usually within a week.</p><ul class="mt-8 border-t border-rule max-w-md"><li class="py-3 border-b border-rule flex items-center justify-between gap-4"><span class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mute">Email</span><a href="mailto:FarzamSepanta@NeutraSolutions.ai" class="font-mono text-sm text-ink hover:text-accent transition-colors text-right">FarzamSepanta@NeutraSolutions.ai</a></li><li class="py-3 border-b border-rule flex items-center justify-between gap-4"><span class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mute">LinkedIn</span><a href="https://www.linkedin.com/in/farzam-sepanta-0277a421a/" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-ink hover:text-accent transition-colors">@farzam-sepanta ↗</a></li><li class="py-3 border-b border-rule flex items-center justify-between gap-4"><span class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mute">Scholar</span><a href="https://scholar.google.com/citations?user=2Ut5XB0AAAAJ" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-ink hover:text-accent transition-colors">Google Scholar ↗</a></li></ul><div class="mt-10"><p class="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-graphite mb-4">I speak on</p><ul class="space-y-1.5"><li class="text-sm text-ink-2 flex gap-2"><span class="text-accent" aria-hidden="true">·</span><span>The race to net zero, in checkpoints</span></li><li class="text-sm text-ink-2 flex gap-2"><span class="text-accent" aria-hidden="true">·</span><span>Hybrid work as climate policy</span></li><li class="text-sm text-ink-2 flex gap-2"><span class="text-accent" aria-hidden="true">·</span><span>AI for buildings, with caveats</span></li><li class="text-sm text-ink-2 flex gap-2"><span class="text-accent" aria-hidden="true">·</span><span>Building science at the public-policy interface</span></li></ul></div></div><form class="md:col-span-7 bg-sheet border border-rule p-6 md:p-8 space-y-5" noValidate=""><div><label for="purpose" class="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-graphite mb-2">I&#x27;m reaching out about</label><select id="purpose" name="purpose" class="w-full bg-paper border border-rule p-3 text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"><option value="general" selected="">Something else</option><option value="consulting">Consulting via Neutra</option><option value="speaking">Speaking or panel</option><option value="research">Research collaboration</option><option value="media">Media / press request</option></select></div><div class="grid gap-5 md:grid-cols-2"><div><label for="name" class="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-graphite mb-2">Name<span aria-hidden="true" class="text-accent"> *</span></label><input id="name" type="text" required="" autoComplete="name" aria-required="true" class="w-full bg-paper border border-rule p-3 text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30" name="name"/></div><div><label for="email" class="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-graphite mb-2">Email<span aria-hidden="true" class="text-accent"> *</span></label><input id="email" type="email" required="" autoComplete="email" aria-required="true" class="w-full bg-paper border border-rule p-3 text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30" name="email"/></div></div><div><label for="org" class="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-graphite mb-2">Organization</label><input id="org" type="text" autoComplete="organization" class="w-full bg-paper border border-rule p-3 text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30" name="org"/></div><div><label for="message" class="block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-graphite mb-2">Message<span aria-hidden="true" class="text-accent"> *</span></label><textarea id="message" name="message" rows="5" required="" aria-required="true" class="w-full bg-paper border border-rule p-3 text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"></textarea></div><div class="flex flex-wrap items-center gap-4 pt-2"><button type="submit" class="inline-flex items-center gap-3 px-5 py-3 bg-ink hover:bg-accent text-paper font-mono text-[0.7rem] uppercase tracking-[0.14em] rounded-full transition-colors">Send<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button><p class="text-xs text-mute">Opens your mail client · no data stored.</p></div></form></div></div></section></main><footer class="relative border-t border-rule bg-paper" role="contentinfo"><div class="container py-10 md:py-14 flex flex-wrap items-center justify-between gap-6"><div class="flex flex-wrap items-center gap-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite"><span class="text-ink">Farzam Sepanta</span><span class="opacity-50" aria-hidden="true">·</span><span>Ottawa · 45.4215° N</span><span class="opacity-50" aria-hidden="true">·</span><span>© <!-- -->2026</span></div><nav aria-label="Elsewhere" class="flex flex-wrap items-center gap-5"><a href="https://neutrasolutions.ai/" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">Neutra ↗</a><a href="https://scholar.google.com/citations?user=2Ut5XB0AAAAJ" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">Scholar ↗</a><a href="https://www.linkedin.com/in/farzam-sepanta-0277a421a/" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">LinkedIn ↗</a><a href="https://www.youtube.com/@FarzamSepanta" target="_blank" rel="noopener noreferrer" class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors">YouTube ↗</a></nav></div></footer><script src="/_next/static/chunks/webpack-3245cfdf1eee52f9.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0]);self.__next_f.push([2,null])</script><script>self.__next_f.push([1,"1:HL[\"/_next/static/css/56abf0037e0984c3.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"2:I[5751,[],\"\"]\n4:I[6471,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"931\",\"static/chunks/app/page-abb2942023ef0adc.js\"],\"MaskedReveal\"]\n5:I[5225,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"931\",\"static/chunks/app/page-abb2942023ef0adc.js\"],\"Trajectory\"]\n6:I[5373,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"931\",\"static/chunks/app/page-abb2942023ef0adc.js\"],\"SelectedWork\"]\n7:I[6460,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"931\",\"static/chunks/app/page-abb2942023ef0adc.js\"],\"Press\"]\n8:I[8601,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"931\",\"static/chunks/app/page-abb2942023ef0adc.js\"],\"Connect\"]\n9:I[8038,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"185\",\"static/chunks/app/layout-e45cb4c6b0f9aa9d.js\"],\"IntroLoader\"]\na:I[3440,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"185\",\"static/chunks/app/layout-e45cb4c6b0f9aa9d.js\"],\"LenisProvider\"]\nb:I[7317,[\"312\",\"static/chunks/312-33ee589a42507b33.js\",\"185\",\"static/chunks/app/layout-e45cb4c6b0f9aa9d.js\"],\"SiteNav\"]\nc:I[9275,[],\"\"]\nd:I[1343,[],\"\"]\nf:I[6130,[],\"\"]\n10:[]\n"])</script><script>self.__next_f.push([1,"0:[\"$\",\"$L2\",null,{\"buildId\":\"8_Cx05NPypoUSRNYlcbAw\",\"assetPrefix\":\"\",\"urlParts\":[\"\",\"\"],\"initialTree\":[\"\",{\"children\":[\"__PAGE__\",{}]},\"$undefined\",\"$undefined\",true],\"initialSeedData\":[\"\",{\"children\":[\"__PAGE__\",{},[[\"$L3\",[[\"$\",\"section\",null,{\"id\":\"top\",\"aria-labelledby\":\"hero-title\",\"className\":\"relative\",\"children\":[\"$\",\"div\",null,{\"className\":\"container pt-28 md:pt-36 pb-16 md:pb-28\",\"children\":[\"$\",\"div\",null,{\"className\":\"grid gap-10 md:gap-14 md:grid-cols-12 items-center\",\"children\":[[\"$\",\"div\",null,{\"className\":\"md:col-span-7 lg:col-span-7\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-mono text-[0.72rem] uppercase tracking-[0.18em] text-graphite mb-6\",\"children\":\"Farzam Sepanta\"}],[\"$\",\"h1\",null,{\"id\":\"hero-title\",\"className\":\"hero-name display display--xl max-w-[18ch]\",\"children\":\"Decarbonization research, translated into action.\"}],[\"$\",\"p\",null,{\"className\":\"mt-8 text-lg md:text-xl text-ink-2 max-w-[48ch] leading-relaxed\",\"children\":\"Researcher and consultant working with building owners, investors and governments on the net-zero transition.\"}],[\"$\",\"div\",null,{\"className\":\"mt-10 flex flex-wrap items-center gap-6\",\"children\":[[\"$\",\"a\",null,{\"href\":\"#connect\",\"className\":\"inline-flex items-center gap-3 px-5 py-3 bg-ink hover:bg-accent text-paper font-mono text-[0.72rem] uppercase tracking-[0.14em] rounded-full transition-colors\",\"children\":[\"Get in touch\",[\"$\",\"svg\",null,{\"width\":\"14\",\"height\":\"14\",\"viewBox\":\"0 0 16 16\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"path\",null,{\"d\":\"M1 8h13M9 3l5 5-5 5\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":\"1.5\"}]}]]}],[\"$\",\"a\",null,{\"href\":\"#work\",\"className\":\"font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors\",\"children\":\"See the work →\"}]]}]]}],[\"$\",\"figure\",null,{\"className\":\"md:col-span-5 lg:col-span-5 relative border border-rule bg-sheet overflow-hidden\",\"children\":[\"$\",\"img\",null,{\"src\":\"/portrait.jpg\",\"alt\":\"Farzam Sepanta running on an open road in Ottawa\",\"fetchPriority\":\"high\",\"decoding\":\"async\",\"className\":\"w-full h-[48vh] md:h-[62vh] object-cover object-[18%_center]\"}]}]]}]}]}],[\"$\",\"section\",null,{\"id\":\"about\",\"aria-labelledby\":\"about-title\",\"className\":\"relative border-t border-rule bg-paper\",\"children\":[\"$\",\"div\",null,{\"className\":\"container py-20 md:py-28\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6\",\"children\":\"About\"}],[\"$\",\"$L4\",null,{\"className\":\"max-w-3xl\",\"children\":[\"$\",\"h2\",null,{\"id\":\"about-title\",\"className\":\"display display--lg\",\"children\":\"A practitioner who translates research into policy, buildings, and public conversation.\"}]}],[\"$\",\"$L4\",null,{\"delay\":0.1,\"className\":\"max-w-prose mt-8 space-y-5 text-ink-2 text-lg leading-relaxed\",\"children\":[[\"$\",\"p\",null,{\"children\":\"I'm a decarbonization researcher based in Ottawa. I led the federal analysis on the sustainability of hybrid work for the Government of Canada, and my publications sit across building science, energy modelling, and workplace behaviour.\"}],[\"$\",\"p\",null,{\"children\":[\"Through \",[\"$\",\"a\",null,{\"href\":\"https://neutrasolutions.ai/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"text-ink underline decoration-accent underline-offset-4 hover:text-accent transition-colors\",\"children\":\"Neutra Solutions\"}],\", I help building owners, investors and municipalities cut emissions and report the results with confidence. I also write and speak for non-specialist audiences about the work.\"]}]]}]]}]}],[\"$\",\"section\",null,{\"id\":\"work\",\"aria-labelledby\":\"work-title\",\"className\":\"relative border-t border-rule bg-sheet\",\"children\":[\"$\",\"div\",null,{\"className\":\"container py-20 md:py-28\",\"children\":[\"$\",\"div\",null,{\"className\":\"grid gap-12 md:gap-16 md:grid-cols-12 md:items-start\",\"children\":[[\"$\",\"div\",null,{\"className\":\"md:col-span-7\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite mb-6\",\"children\":\"The practice\"}],[\"$\",\"$L4\",null,{\"children\":[\"$\",\"h2\",null,{\"id\":\"work-title\",\"className\":\"display display--lg mb-10 max-w-[18ch]\",\"children\":\"Four ways the work shows up.\"}]}],[\"$\",\"ol\",null,{\"className\":\"border-t border-rule\",\"children\":[[\"$\",\"li\",\"Net-zero planning\",{\"className\":\"border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline\",\"children\":[[\"$\",\"span\",null,{\"className\":\"col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute\",\"children\":\"01\"}],[\"$\",\"div\",null,{\"className\":\"col-span-10 md:col-span-11\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink\",\"children\":\"Net-zero planning\"}],[\"$\",\"p\",null,{\"className\":\"mt-1 text-base text-graphite leading-relaxed max-w-prose\",\"children\":\"Pathways for portfolios, campuses and cities — assessed, priced and sequenced with NPV at the core.\"}]]}]]}],[\"$\",\"li\",\"Hybrid-work emissions\",{\"className\":\"border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline\",\"children\":[[\"$\",\"span\",null,{\"className\":\"col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute\",\"children\":\"02\"}],[\"$\",\"div\",null,{\"className\":\"col-span-10 md:col-span-11\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink\",\"children\":\"Hybrid-work emissions\"}],[\"$\",\"p\",null,{\"className\":\"mt-1 text-base text-graphite leading-relaxed max-w-prose\",\"children\":\"The federal baseline quantifying the net GHG impact of hybrid work across workplaces and homes.\"}]]}]]}],[\"$\",\"li\",\"Building science \u0026 LCA\",{\"className\":\"border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline\",\"children\":[[\"$\",\"span\",null,{\"className\":\"col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute\",\"children\":\"03\"}],[\"$\",\"div\",null,{\"className\":\"col-span-10 md:col-span-11\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink\",\"children\":\"Building science \u0026 LCA\"}],[\"$\",\"p\",null,{\"className\":\"mt-1 text-base text-graphite leading-relaxed max-w-prose\",\"children\":\"Whole-life carbon, operational pathways, and post-occupancy evaluation.\"}]]}]]}],[\"$\",\"li\",\"Public writing \u0026 speaking\",{\"className\":\"border-b border-rule py-5 md:py-6 grid grid-cols-12 gap-4 items-baseline\",\"children\":[[\"$\",\"span\",null,{\"className\":\"col-span-2 md:col-span-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-mute\",\"children\":\"04\"}],[\"$\",\"div\",null,{\"className\":\"col-span-10 md:col-span-11\",\"children\":[[\"$\",\"h3\",null,{\"className\":\"font-sans font-medium text-lg md:text-xl tracking-[-0.015em] text-ink\",\"children\":\"Public writing \u0026 speaking\"}],[\"$\",\"p\",null,{\"className\":\"mt-1 text-base text-graphite leading-relaxed max-w-prose\",\"children\":\"Translating climate research for policy makers, investors and the public.\"}]]}]]}]]}]]}],[\"$\",\"aside\",null,{\"className\":\"md:col-span-5 md:sticky md:top-24\",\"children\":[\"$\",\"div\",null,{\"className\":\"border border-rule bg-paper p-7 md:p-9\",\"children\":[[\"$\",\"p\",null,{\"className\":\"font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent mb-3\",\"children\":\"Consulting vehicle\"}],[\"$\",\"h3\",null,{\"className\":\"display display--md mb-3\",\"children\":\"Neutra Solutions\"}],[\"$\",\"p\",null,{\"className\":\"text-ink-2 leading-relaxed mb-6\",\"children\":\"Where this work meets clients. Net-zero building assessments, community energy transition plans, ESG reporting, and GRESB submissions — engineered, priced and measured.\"}],[\"$\",\"a\",null,{\"href\":\"https://neutrasolutions.ai/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink hover:text-accent border-b border-ink hover:border-accent pb-0.5 transition-colors\",\"children\":[\"neutrasolutions.ai\",[\"$\",\"svg\",null,{\"width\":\"12\",\"height\":\"12\",\"viewBox\":\"0 0 16 16\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"path\",null,{\"d\":\"M4 12L12 4M6 4h6v6\",\"fill\":\"none\",\"stroke\":\"currentColor\",\"strokeWidth\":\"1.5\"}]}]]}]]}]}]]}]}]}],[\"$\",\"$L5\",null,{}],[\"$\",\"$L6\",null,{}],[\"$\",\"$L7\",null,{}],[\"$\",\"$L8\",null,{}]],null],null],null]},[[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/css/56abf0037e0984c3.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"__variable_c1f240 __variable_30a8c4 light\",\"suppressHydrationWarning\":true,\"children\":[[\"$\",\"head\",null,{\"children\":[[\"$\",\"script\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"\\n(function () {\\n  try {\\n    var stored = localStorage.getItem('fs-theme');\\n    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;\\n    var theme = stored || 'light';\\n    document.documentElement.classList.remove('light', 'dark');\\n    document.documentElement.classList.add(theme);\\n  } catch (e) {}\\n  try {\\n    var played = sessionStorage.getItem('fs-intro-played-v2') === '1';\\n    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\\n    if (played || reduce) {\\n      document.documentElement.classList.add('intro-skip');\\n      // Reveal the hero name immediately if intro is being skipped\\n      document.body \u0026\u0026 document.body.classList.add('is-name-in');\\n    }\\n  } catch (e) {}\\n})();\\n\"}}],[\"$\",\"script\",null,{\"type\":\"application/ld+json\",\"dangerouslySetInnerHTML\":{\"__html\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Person\\\",\\\"name\\\":\\\"Farzam Sepanta\\\",\\\"jobTitle\\\":\\\"CEO at Neutra Solutions Inc.\\\",\\\"url\\\":\\\"https://farzamsepanta.github.io\\\",\\\"sameAs\\\":[\\\"https://scholar.google.com/citations?user=2Ut5XB0AAAAJ\\\",\\\"https://www.linkedin.com/in/farzam-sepanta-0277a421a/\\\",\\\"https://www.youtube.com/@FarzamSepanta\\\"],\\\"description\\\":\\\"Researcher and decarbonization expert working on the net-zero transition.\\\",\\\"alumniOf\\\":{\\\"@type\\\":\\\"CollegeOrUniversity\\\",\\\"name\\\":\\\"Carleton University\\\"},\\\"knowsAbout\\\":[\\\"Net-zero transition\\\",\\\"Building engineering\\\",\\\"Decarbonization\\\",\\\"Climate change mitigation\\\",\\\"Energy modelling\\\",\\\"Life cycle assessment\\\"],\\\"homeLocation\\\":{\\\"@type\\\":\\\"Place\\\",\\\"name\\\":\\\"Ottawa, Canada\\\"}}\"}}],[\"$\",\"script\",null,{\"type\":\"application/ld+json\",\"dangerouslySetInnerHTML\":{\"__html\":\"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Neutra Solutions Inc.\\\",\\\"founder\\\":{\\\"@type\\\":\\\"Person\\\",\\\"name\\\":\\\"Farzam Sepanta\\\"},\\\"url\\\":\\\"https://farzamsepanta.github.io/#neutra\\\",\\\"description\\\":\\\"Net-zero transition consulting and analytics for buildings, portfolios, and policy.\\\"}\"}}]]}],[\"$\",\"body\",null,{\"children\":[[\"$\",\"a\",null,{\"className\":\"skip-link\",\"href\":\"#main\",\"children\":\"Skip to content\"}],[\"$\",\"$L9\",null,{}],[\"$\",\"$La\",null,{\"children\":[[\"$\",\"$Lb\",null,{}],[\"$\",\"main\",null,{\"id\":\"main\",\"children\":[\"$\",\"$Lc\",null,{\"parallelRouterKey\":\"children\",\"segmentPath\":[\"children\"],\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$Ld\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":\"404\"}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],\"notFoundStyles\":[]}]}],[\"$\",\"footer\",null,{\"className\":\"relative border-t border-rule bg-paper\",\"role\":\"contentinfo\",\"children\":[\"$\",\"div\",null,{\"className\":\"container py-10 md:py-14 flex flex-wrap items-center justify-between gap-6\",\"children\":[[\"$\",\"div\",null,{\"className\":\"flex flex-wrap items-center gap-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite\",\"children\":[[\"$\",\"span\",null,{\"className\":\"text-ink\",\"children\":\"Farzam Sepanta\"}],[\"$\",\"span\",null,{\"className\":\"opacity-50\",\"aria-hidden\":\"true\",\"children\":\"·\"}],[\"$\",\"span\",null,{\"children\":\"Ottawa · 45.4215° N\"}],[\"$\",\"span\",null,{\"className\":\"opacity-50\",\"aria-hidden\":\"true\",\"children\":\"·\"}],[\"$\",\"span\",null,{\"children\":[\"© \",2026]}]]}],[\"$\",\"nav\",null,{\"aria-label\":\"Elsewhere\",\"className\":\"flex flex-wrap items-center gap-5\",\"children\":[[\"$\",\"a\",null,{\"href\":\"https://neutrasolutions.ai/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors\",\"children\":\"Neutra ↗\"}],[\"$\",\"a\",null,{\"href\":\"https://scholar.google.com/citations?user=2Ut5XB0AAAAJ\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors\",\"children\":\"Scholar ↗\"}],[\"$\",\"a\",null,{\"href\":\"https://www.linkedin.com/in/farzam-sepanta-0277a421a/\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors\",\"children\":\"LinkedIn ↗\"}],[\"$\",\"a\",null,{\"href\":\"https://www.youtube.com/@FarzamSepanta\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors\",\"children\":\"YouTube ↗\"}]]}]]}]}]]}]]}]]}]],null],null],\"couldBeIntercepted\":false,\"initialHead\":[null,\"$Le\"],\"globalErrorComponent\":\"$f\",\"missingSlots\":\"$W10\"}]\n"])</script><script>self.__next_f.push([1,"e:[[\"$\",\"meta\",\"0\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}],[\"$\",\"meta\",\"1\",{\"name\":\"theme-color\",\"media\":\"(prefers-color-scheme: dark)\",\"content\":\"#141413\"}],[\"$\",\"meta\",\"2\",{\"name\":\"theme-color\",\"media\":\"(prefers-color-scheme: light)\",\"content\":\"#F2F1EC\"}],[\"$\",\"meta\",\"3\",{\"charSet\":\"utf-8\"}],[\"$\",\"title\",\"4\",{\"children\":\"Farzam Sepanta — The race to net zero\"}],[\"$\",\"meta\",\"5\",{\"name\":\"description\",\"content\":\"Farzam Sepanta — CEO at Neutra Solutions, PhD in Building Engineering, net-zero transition expert. Field notes from the race to net zero.\"}],[\"$\",\"meta\",\"6\",{\"name\":\"author\",\"content\":\"Farzam Sepanta\"}],[\"$\",\"meta\",\"7\",{\"name\":\"keywords\",\"content\":\"Farzam Sepanta,Neutra Solutions,net zero,decarbonization,building engineering,climate tech,Ottawa\"}],[\"$\",\"meta\",\"8\",{\"name\":\"robots\",\"content\":\"index, follow\"}],[\"$\",\"meta\",\"9\",{\"property\":\"og:title\",\"content\":\"Farzam Sepanta — The race to net zero\"}],[\"$\",\"meta\",\"10\",{\"property\":\"og:description\",\"content\":\"Researcher, educator, and decarbonization expert committed to a net-zero future.\"}],[\"$\",\"meta\",\"11\",{\"property\":\"og:url\",\"content\":\"https://farzamsepanta.github.io/\"}],[\"$\",\"meta\",\"12\",{\"property\":\"og:site_name\",\"content\":\"Farzam Sepanta\"}],[\"$\",\"meta\",\"13\",{\"property\":\"og:locale\",\"content\":\"en_CA\"}],[\"$\",\"meta\",\"14\",{\"property\":\"og:type\",\"content\":\"website\"}],[\"$\",\"meta\",\"15\",{\"name\":\"twitter:card\",\"content\":\"summary_large_image\"}],[\"$\",\"meta\",\"16\",{\"name\":\"twitter:title\",\"content\":\"Farzam Sepanta — The race to net zero\"}],[\"$\",\"meta\",\"17\",{\"name\":\"twitter:description\",\"content\":\"Researcher, educator, and decarbonization expert committed to a net-zero future.\"}]]\n3:null\n"])</script></body></html>
+
+
+/* ============================================================
+   SCENE 4 — Single sophisticated annotated building
+   ============================================================ */
+(() => {
+  const svg = document.getElementById('s4c-dwg');
+  if (!svg) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const A = Math.cos(Math.PI/6), B = Math.sin(Math.PI/6);
+  const OX = 500, OY = 345, S = 22;
+
+  const iso = (x, z, y) => [
+    OX + (x - z) * A * S,
+    OY + (x + z) * B * S - y * S,
+  ];
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  };
+  const addPoly = (p, cls) => {
+    const n = el('polygon', { points: p.map(a => a.map(v => v.toFixed(1)).join(',')).join(' '), class: cls });
+    svg.appendChild(n);
+    return n;
+  };
+  const addPath = (d, cls, delay) => {
+    const n = el('path', { d, class: cls });
+    if (delay != null) n.style.setProperty('--d', delay + 's');
+    svg.appendChild(n);
+    return n;
+  };
+  const addLine = (x1, y1, x2, y2, cls) => {
+    const n = el('line', {
+      x1: x1.toFixed(1), y1: y1.toFixed(1),
+      x2: x2.toFixed(1), y2: y2.toFixed(1),
+      class: cls,
+    });
+    svg.appendChild(n);
+    return n;
+  };
+  const addCirc = (cx, cy, r, cls) => {
+    const n = el('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r, class: cls });
+    svg.appendChild(n);
+    return n;
+  };
+
+  // ---- Building geometry (W × D × H in iso units) ----
+  const W = 8, D = 6, H = 9;
+
+  // 8 corners
+  const BLf = iso(-W/2,  D/2, 0);   // front-left bottom
+  const BRf = iso( W/2,  D/2, 0);   // front-right bottom
+  const BRb = iso( W/2, -D/2, 0);   // back-right bottom
+  const BLb = iso(-W/2, -D/2, 0);   // back-left bottom (mostly hidden)
+  const TLf = iso(-W/2,  D/2, H);
+  const TRf = iso( W/2,  D/2, H);
+  const TRb = iso( W/2, -D/2, H);
+  const TLb = iso(-W/2, -D/2, H);
+
+  // ---- Ground line (horizon) ----
+  const g1 = iso(-W/2 - 4,  D/2 + 1, 0);
+  const g2 = iso( W/2 + 5,  D/2 + 1, 0);
+  addLine(g1[0], g1[1], g2[0], g2[1], 'ground');
+
+  // Hidden lines for back-left corner
+  addPath(`M ${BLf[0].toFixed(1)} ${BLf[1].toFixed(1)} L ${BLb[0].toFixed(1)} ${BLb[1].toFixed(1)} L ${BRb[0].toFixed(1)} ${BRb[1].toFixed(1)}`, 'hid');
+  addPath(`M ${BLb[0].toFixed(1)} ${BLb[1].toFixed(1)} L ${TLb[0].toFixed(1)} ${TLb[1].toFixed(1)}`, 'hid');
+
+  // ---- Face fills ----
+  addPoly([TLf, TRf, TRb, TLb], 'face-top');      // roof base
+  addPoly([BLf, BRf, TRf, TLf], 'face-front');    // front
+  addPoly([BRf, BRb, TRb, TRf], 'face-side');     // right
+
+  // ---- Floor slab lines ----
+  [3, 6].forEach(fy => {
+    const [x1,y1] = iso(-W/2, D/2, fy);
+    const [x2,y2] = iso( W/2, D/2, fy);
+    addLine(x1, y1, x2, y2, 'floor-line');
+    const [x3,y3] = iso( W/2,  D/2, fy);
+    const [x4,y4] = iso( W/2, -D/2, fy);
+    addLine(x3, y3, x4, y4, 'floor-line');
+  });
+
+  // ---- Windows on front face: 3 rows × 3 cols ----
+  const fRows = [0.9, 3.9, 6.9];
+  const fCols = [-3.4, -0.75, 1.9];
+  const wW = 1.5, wH = 1.6;
+  fRows.forEach((fy, ri) => fCols.forEach((fx, ci) => {
+    if (ri === 0 && ci === 1) return; // leave center-bottom for door
+    const p = [
+      iso(fx,     D/2, fy),
+      iso(fx+wW,  D/2, fy),
+      iso(fx+wW,  D/2, fy+wH),
+      iso(fx,     D/2, fy+wH),
+    ];
+    addPoly(p, 'window');
+    const [mx1, my1] = iso(fx+wW/2, D/2, fy);
+    const [mx2, my2] = iso(fx+wW/2, D/2, fy+wH);
+    addLine(mx1, my1, mx2, my2, 'window-frame');
+    const [hx1, hy1] = iso(fx,     D/2, fy+wH/2);
+    const [hx2, hy2] = iso(fx+wW,  D/2, fy+wH/2);
+    addLine(hx1, hy1, hx2, hy2, 'window-frame');
+  }));
+
+  // ---- Door ----
+  const doorP = [
+    iso(-0.75, D/2, 0),
+    iso( 0.75, D/2, 0),
+    iso( 0.75, D/2, 2.5),
+    iso(-0.75, D/2, 2.5),
+  ];
+  addPoly(doorP, 'door');
+  const [dhx, dhy] = iso(0.45, D/2, 1.25);
+  addCirc(dhx, dhy, 2, 'door-handle');
+
+  // ---- Windows on right face: 3 rows × 2 cols ----
+  const rRows = [0.9, 3.9, 6.9];
+  const rCols = [-2.4, 0.3];
+  const rwW = 1.6, rwH = 1.6;
+  rRows.forEach(ry => rCols.forEach(rz => {
+    const p = [
+      iso(W/2, rz,      ry),
+      iso(W/2, rz+rwW,  ry),
+      iso(W/2, rz+rwW,  ry+rwH),
+      iso(W/2, rz,      ry+rwH),
+    ];
+    addPoly(p, 'window');
+    const [mx1, my1] = iso(W/2, rz+rwW/2, ry);
+    const [mx2, my2] = iso(W/2, rz+rwW/2, ry+rwH);
+    addLine(mx1, my1, mx2, my2, 'window-frame');
+    const [hx1, hy1] = iso(W/2, rz,       ry+rwH/2);
+    const [hx2, hy2] = iso(W/2, rz+rwW,   ry+rwH/2);
+    addLine(hx1, hy1, hx2, hy2, 'window-frame');
+  }));
+
+  // ---- Solar PV panels on roof (4×2 array) ----
+  const panelCols = 4, panelRows = 2;
+  const pW = 1.55, pD = 2.0, pGap = 0.2;
+  const pvStartX = -W/2 + 0.55;
+  const pvStartZ = -D/2 + 0.6;
+  for (let pc = 0; pc < panelCols; pc++) {
+    for (let pr = 0; pr < panelRows; pr++){
+      const px = pvStartX + pc * (pW + pGap);
+      const pz = pvStartZ + pr * (pD + pGap);
+      const pp = [
+        iso(px,      pz,     H + 0.02),
+        iso(px+pW,   pz,     H + 0.02),
+        iso(px+pW,   pz+pD,  H + 0.02),
+        iso(px,      pz+pD,  H + 0.02),
+      ];
+      addPoly(pp, 'pv');
+      // cells: 3 vertical lines
+      for (let i = 1; i < 4; i++){
+        const [cx1, cy1] = iso(px + pW*i/4, pz,     H + 0.03);
+        const [cx2, cy2] = iso(px + pW*i/4, pz+pD,  H + 0.03);
+        addLine(cx1, cy1, cx2, cy2, 'pv-cell');
+      }
+      // horizontal mid
+      const [chx1, chy1] = iso(px,     pz+pD/2, H + 0.03);
+      const [chx2, chy2] = iso(px+pW,  pz+pD/2, H + 0.03);
+      addLine(chx1, chy1, chx2, chy2, 'pv-cell');
+    }
+  }
+
+  // ---- Edge outlines (drawn LAST so on top) ----
+  // Roof outline
+  addPath(
+    `M ${TLf[0].toFixed(1)} ${TLf[1].toFixed(1)} L ${TRf[0].toFixed(1)} ${TRf[1].toFixed(1)} L ${TRb[0].toFixed(1)} ${TRb[1].toFixed(1)} L ${TLb[0].toFixed(1)} ${TLb[1].toFixed(1)} Z`,
+    'edge', 0.1
+  );
+  // Front outline
+  addPath(
+    `M ${BLf[0].toFixed(1)} ${BLf[1].toFixed(1)} L ${BRf[0].toFixed(1)} ${BRf[1].toFixed(1)} L ${TRf[0].toFixed(1)} ${TRf[1].toFixed(1)} L ${TLf[0].toFixed(1)} ${TLf[1].toFixed(1)} Z`,
+    'edge', 0.25
+  );
+  // Right outline
+  addPath(
+    `M ${BRf[0].toFixed(1)} ${BRf[1].toFixed(1)} L ${BRb[0].toFixed(1)} ${BRb[1].toFixed(1)} L ${TRb[0].toFixed(1)} ${TRb[1].toFixed(1)} L ${TRf[0].toFixed(1)} ${TRf[1].toFixed(1)} Z`,
+    'edge', 0.4
+  );
+
+  // ---- Heat pump unit outside right ----
+  const hX = W/2 + 1.3, hZ = 1.4, hW = 1.6, hD = 1.2, hH = 1.8;
+  const hpBLf = iso(hX,      hZ+hD, 0);
+  const hpBRf = iso(hX+hW,   hZ+hD, 0);
+  const hpBRb = iso(hX+hW,   hZ,    0);
+  const hpBLb = iso(hX,      hZ,    0);
+  const hpTLf = iso(hX,      hZ+hD, hH);
+  const hpTRf = iso(hX+hW,   hZ+hD, hH);
+  const hpTRb = iso(hX+hW,   hZ,    hH);
+  const hpTLb = iso(hX,      hZ,    hH);
+  // fills
+  addPoly([hpTLf, hpTRf, hpTRb, hpTLb], 'face-top');
+  addPoly([hpBLf, hpBRf, hpTRf, hpTLf], 'face-front');
+  addPoly([hpBRf, hpBRb, hpTRb, hpTRf], 'face-side');
+  // edges
+  addPath(
+    `M ${hpBLf[0].toFixed(1)} ${hpBLf[1].toFixed(1)} L ${hpBRf[0].toFixed(1)} ${hpBRf[1].toFixed(1)} L ${hpTRf[0].toFixed(1)} ${hpTRf[1].toFixed(1)} L ${hpTLf[0].toFixed(1)} ${hpTLf[1].toFixed(1)} Z`,
+    'edge', 1.0
+  );
+  addPath(
+    `M ${hpBRf[0].toFixed(1)} ${hpBRf[1].toFixed(1)} L ${hpBRb[0].toFixed(1)} ${hpBRb[1].toFixed(1)} L ${hpTRb[0].toFixed(1)} ${hpTRb[1].toFixed(1)} L ${hpTRf[0].toFixed(1)} ${hpTRf[1].toFixed(1)} Z`,
+    'edge', 1.1
+  );
+  addPath(
+    `M ${hpTLf[0].toFixed(1)} ${hpTLf[1].toFixed(1)} L ${hpTRf[0].toFixed(1)} ${hpTRf[1].toFixed(1)} L ${hpTRb[0].toFixed(1)} ${hpTRb[1].toFixed(1)} L ${hpTLb[0].toFixed(1)} ${hpTLb[1].toFixed(1)} Z`,
+    'edge', 1.0
+  );
+  // Fan
+  const [fcx, fcy] = iso(hX + hW/2, hZ + hD, hH/2);
+  addCirc(fcx, fcy, 11, 'hp-fan');
+  addLine(fcx-8, fcy-8, fcx+8, fcy+8, 'hp-blade');
+  addLine(fcx-8, fcy+8, fcx+8, fcy-8, 'hp-blade');
+
+  // Refrigerant line from heat pump up and into building (dashed orange)
+  const r1 = iso(hX, hZ + hD/2, hH*0.85);
+  const r2 = iso(W/2 + 0.05, hZ + hD/2, hH*0.85);
+  const r3 = iso(W/2 + 0.05, hZ + hD/2, 1.4);
+  addPath(
+    `M ${r1[0].toFixed(1)} ${r1[1].toFixed(1)} L ${r2[0].toFixed(1)} ${r2[1].toFixed(1)} L ${r3[0].toFixed(1)} ${r3[1].toFixed(1)}`,
+    'refrig'
+  );
+
+  // ===============================================
+  // ANNOTATION TAGS with leader lines
+  // ===============================================
+  function addTag(anchor, side, lines, delay){
+    const T_W = 196, T_PAD = 8;
+    const T_H = 14 + lines.length * 16;
+    const gap = 24;
+    const bend = 26;
+
+    let tx, ty, leaderEndX, leaderEndY;
+    if (side === 'top-left'){
+      tx = anchor[0] - 170;
+      ty = anchor[1] - 90;
+      leaderEndX = tx + T_W;
+      leaderEndY = ty + T_H - 6;
+    } else if (side === 'top-right'){
+      tx = anchor[0] + 50;
+      ty = anchor[1] - 90;
+      leaderEndX = tx;
+      leaderEndY = ty + T_H - 6;
+    } else if (side === 'left'){
+      tx = anchor[0] - 210;
+      ty = anchor[1] - T_H/2;
+      leaderEndX = tx + T_W;
+      leaderEndY = ty + T_H/2;
+    } else if (side === 'right'){
+      tx = anchor[0] + 40;
+      ty = anchor[1] - T_H/2;
+      leaderEndX = tx;
+      leaderEndY = ty + T_H/2;
+    } else if (side === 'bottom-left'){
+      tx = anchor[0] - 190;
+      ty = anchor[1] + 36;
+      leaderEndX = tx + T_W;
+      leaderEndY = ty + 6;
+    } else { // bottom-right
+      tx = anchor[0] + 36;
+      ty = anchor[1] + 36;
+      leaderEndX = tx;
+      leaderEndY = ty + 6;
+    }
+
+    // Leader with one bend
+    const midX = anchor[0] + (leaderEndX - anchor[0]) * 0.55;
+    const leaderD = `M ${anchor[0].toFixed(1)} ${anchor[1].toFixed(1)} L ${midX.toFixed(1)} ${anchor[1].toFixed(1)} L ${leaderEndX.toFixed(1)} ${leaderEndY.toFixed(1)}`;
+    const leader = addPath(leaderD, 'atag-ln');
+    leader.style.setProperty('--td', delay + 's');
+
+    // Dot at anchor
+    const dot = addCirc(anchor[0], anchor[1], 3, 'dot');
+    dot.style.setProperty('--td', delay + 's');
+
+    // Tag box
+    const g = el('g', { class: 'atag' });
+    g.style.setProperty('--td', (delay + 0.15) + 's');
+    const rect = el('rect', {
+      x: tx.toFixed(1), y: ty.toFixed(1),
+      width: T_W, height: T_H, rx: 2, ry: 2,
+    });
+    g.appendChild(rect);
+    lines.forEach((ln, i) => {
+      const t = el('text', {
+        x: (tx + T_PAD).toFixed(1),
+        y: (ty + 15 + i * 16).toFixed(1),
+      });
+      if (i === 0) t.setAttribute('class', 'datum');
+      t.textContent = ln;
+      g.appendChild(t);
+    });
+    svg.appendChild(g);
+  }
+
+  // Anchors into the drawing:
+  // 1. Rooftop PV (top-right of roof array)
+  const pvAnchor = iso(W/2 - 0.4, -D/2 + 1.4, H + 0.05);
+  addTag(pvAnchor, 'top-right', ['6.4 kWdc rooftop PV', '8 panels · 42° tilt'], 1.4);
+
+  // 2. Windows (left of front face, mid-upper)
+  const winAnchor = iso(-W/2, D/2, 5.6);
+  addTag(winAnchor, 'left', ['Triple-pane U-0.8', 'Argon · low-e coating'], 1.55);
+
+  // 3. Wall envelope (lower-left of front face)
+  const wallAnchor = iso(-W/2, D/2, 1.8);
+  addTag(wallAnchor, 'bottom-left', ['R-30 continuous', 'Thermal-bridge-free envelope'], 1.7);
+
+  // 4. Heat pump (right)
+  const hpAnchor = iso(hX + hW, hZ + hD/2, hH * 0.55);
+  addTag(hpAnchor, 'right', ['ASHP · COP 3.2', 'Rated to −25 °C'], 1.85);
+
+  // 5. Operational carbon (bottom-right near building base)
+  const opAnchor = iso(W/2, D/2, 0.3);
+  addTag(opAnchor, 'bottom-right', ['28 kgCO₂e/m²·yr', '85% below baseline'], 2.0);
+})();
+
+
+/* ============================================================
+   SCENE 5 — stat counters
+   ============================================================ */
+(() => {
+  const section = document.getElementById('scene-5');
+  const nums = section.querySelectorAll('.num[data-count]');
+  let played = false;
+  function play(){
+    if (played) return;
+    played = true;
+    nums.forEach(el => {
+      const target = Number(el.dataset.count);
+      const suf = el.dataset.suffix || '';
+      const start = performance.now();
+      const dur = 1400;
+      const tick = (t) => {
+        const k = Math.min(1, (t - start) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        const v = Math.round(target * eased);
+        el.textContent = v + suf;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  function reset(){ played = false; nums.forEach(el => el.textContent = '0'); }
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.55) play();
+      else if (e.intersectionRatio < 0.1) reset();
+    });
+  }, { threshold: [0, 0.1, 0.55] }).observe(section);
+})();
+
+
+/* ============================================================
+   SCENE 6 — orbiting thumbnails
+   ============================================================ */
+(() => {
+  const rotor = document.getElementById('s6s-rotor');
+  if (!rotor) return;
+
+  const THUMBS = [
+    { src: 'https://i.ytimg.com/vi/LVDO-QKGrK8/mqdefault.jpg', href: 'https://www.youtube.com/watch?v=LVDO-QKGrK8', label: '' },
+    { src: '', href: 'https://www.cbc.ca/player/play/2305733699613', label: 'CBC' },
+    { src: 'https://i.ytimg.com/vi/OOQMxwQPIp4/mqdefault.jpg', href: 'https://www.youtube.com/watch?v=OOQMxwQPIp4', label: '' },
+    { src: '', href: 'https://www.scientificamerican.com/article/smart-tech-would-make-your-office-building-greener/', label: 'Sci. Am.' },
+    { src: 'https://i.ytimg.com/vi/g8uSbsCvJdw/mqdefault.jpg', href: 'https://www.youtube.com/watch?v=g8uSbsCvJdw', label: '' },
+    { src: '', href: 'https://theconversation.com/profiles/farzam-sepanta-1393770/articles', label: 'The Conversation' },
+    { src: '', href: 'https://financialpost.com/fp-work/working-from-home-dark-side-research', label: 'Financial Post' },
+    { src: '', href: 'https://obj.ca/half-empty-office-buildings-green-energy-savings-report-finds/', label: 'Ottawa Biz' },
+  ];
+
+  THUMBS.forEach((t, i) => {
+    const angle = (i / THUMBS.length) * Math.PI * 2;
+    const R = 50; // orbit radius in % of container (half)
+    const x = Math.cos(angle) * R;
+    const y = Math.sin(angle) * R;
+
+    const wrap = document.createElement('div');
+    wrap.className = 's6s-thumb';
+    wrap.style.left = `calc(50% + ${x}%)`;
+    wrap.style.top  = `calc(50% + ${y}%)`;
+
+    const a = document.createElement('a');
+    a.href = t.href; a.target = '_blank'; a.rel = 'noopener';
+    if (t.src){
+      const img = document.createElement('img');
+      img.src = t.src; img.alt = '';
+      img.loading = 'lazy';
+      a.appendChild(img);
+    } else {
+      const lbl = document.createElement('span');
+      lbl.className = 'lbl';
+      lbl.textContent = t.label;
+      a.appendChild(lbl);
+    }
+    wrap.appendChild(a);
+    rotor.appendChild(wrap);
+  });
+})();
+
+
+/* ============================================================
+   SCENE 8 — Neutra service checklist
+   ============================================================ */
+(() => {
+  const section = document.getElementById('scene-8');
+  const checks = ['c1','c2','c3','c4'].map(id => document.getElementById(id));
+  const btn = document.getElementById('s8n-btn');
+  let timers = [];
+  let active = false;
+  function reset(){
+    checks.forEach(c => c.classList.remove('on'));
+    btn.classList.remove('filling', 'done');
+    btn.querySelector('span').textContent = 'Visit neutrasolutions.ai →';
+    timers.forEach(clearTimeout); timers = [];
+  }
+  function play(){
+    reset();
+    timers.push(setTimeout(() => checks[0].classList.add('on'), 400));
+    timers.push(setTimeout(() => checks[1].classList.add('on'), 800));
+    timers.push(setTimeout(() => checks[2].classList.add('on'), 1200));
+    timers.push(setTimeout(() => checks[3].classList.add('on'), 1600));
+    timers.push(setTimeout(() => btn.classList.add('filling'), 2100));
+    timers.push(setTimeout(() => {
+      btn.classList.add('done');
+      btn.querySelector('span').textContent = 'Four of four · ready →';
+    }, 3250));
+  }
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.55 && !active){
+        active = true; play();
+      } else if (e.intersectionRatio < 0.1){
+        active = false; reset();
+      }
+    });
+  }, { threshold: [0, 0.1, 0.55] }).observe(section);
+})();
+
+
+/* ============================================================
+   SCENE 9 — blob morph → dot → content → links
+   ============================================================ */
+(() => {
+  const blobEl = document.querySelector('.s9e-blob');
+  const blobPath = document.getElementById('blob-path');
+  const dotEl = document.querySelector('.s9e-dot');
+  const contentEl = document.querySelector('.s9e-content');
+  const linksEl = document.querySelector('.s9e-links');
+
+  function buildBlobD(seed){
+    const N = 8, base = 70, vary = 22;
+    const pts = [];
+    for (let i = 0; i < N; i++){
+      const a = (i / N) * Math.PI * 2;
+      const r = base + Math.sin(seed + i * 1.3) * vary + Math.cos(seed * 1.7 + i) * (vary * 0.5);
+      pts.push([ Math.cos(a) * r, Math.sin(a) * r ]);
+    }
+    let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)} `;
+    for (let i = 0; i < N; i++){
+      const p0 = pts[(i - 1 + N) % N];
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % N];
+      const p3 = pts[(i + 2) % N];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += `C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)} `;
+    }
+    return d + 'Z';
+  }
+  blobPath.setAttribute('d', buildBlobD(0.1));
+
+  let raf = null, play = false, timers = [];
+  function reset(){
+    blobEl.classList.remove('collapse');
+    dotEl.classList.remove('in');
+    contentEl.classList.remove('in');
+    linksEl.classList.remove('in');
+    if (raf) cancelAnimationFrame(raf);
+    timers.forEach(clearTimeout); timers = [];
+    blobPath.setAttribute('d', buildBlobD(0.1));
+  }
+  function run(){
+    reset();
+    play = true;
+    const t0 = performance.now();
+    const morph = (t) => {
+      if (!play) return;
+      const el = (t - t0) / 1000;
+      blobPath.setAttribute('d', buildBlobD(el * 0.9));
+      if (el < 2.0) raf = requestAnimationFrame(morph);
+    };
+    raf = requestAnimationFrame(morph);
+    timers.push(setTimeout(() => blobEl.classList.add('collapse'), 2100));
+    timers.push(setTimeout(() => { play = false; dotEl.classList.add('in'); }, 3000));
+    timers.push(setTimeout(() => contentEl.classList.add('in'), 3400));
+    timers.push(setTimeout(() => linksEl.classList.add('in'), 4200));
+  }
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.55) run();
+      else if (e.intersectionRatio < 0.1) reset();
+    });
+  }, { threshold: [0, 0.1, 0.55] }).observe(document.getElementById('scene-9'));
+})();
+
+
+/* ============================================================
+   SCENE 6 — Three.js particles → sphere
+   ============================================================ */
+(function initSphere(){
+  const canvas = document.getElementById('s6s-canvas');
+  if (!canvas) return;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0A0A0A);
+
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+  camera.position.set(0, 0, 18);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+  function resize(){
+    const r = canvas.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / r.height;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COUNT = REDUCE ? 600 : 2600;
+  const positions = new Float32Array(COUNT * 3);
+  const targets = new Float32Array(COUNT * 3);
+  const winds = new Float32Array(COUNT * 3);
+
+  for (let i = 0; i < COUNT; i++){
+    positions[i*3+0] = (Math.random() - 0.5) * 36;
+    positions[i*3+1] = (Math.random() - 0.5) * 20;
+    positions[i*3+2] = (Math.random() - 0.5) * 14;
+
+    const n = COUNT;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const y = 1 - (i / (n - 1)) * 2;
+    const r = Math.sqrt(1 - y*y);
+    const theta = golden * i;
+    const R = 4.4;
+    targets[i*3+0] = Math.cos(theta) * r * R;
+    targets[i*3+1] = y * R;
+    targets[i*3+2] = Math.sin(theta) * r * R;
+
+    winds[i*3+0] = (Math.random() - 0.5) * 0.015;
+    winds[i*3+1] = (Math.random() - 0.5) * 0.008;
+    winds[i*3+2] = (Math.random() - 0.5) * 0.010;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const mat = new THREE.PointsMaterial({
+    color: 0xFF5A1F, size: 0.055, transparent: true, opacity: 0.9,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const pts = new THREE.Points(geo, mat);
+  scene.add(pts);
+
+  if (REDUCE){
+    for (let i = 0; i < COUNT; i++){
+      positions[i*3+0] = targets[i*3+0];
+      positions[i*3+1] = targets[i*3+1];
+      positions[i*3+2] = targets[i*3+2];
+    }
+    geo.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+    return;
+  }
+
+  let active = false, t0 = 0;
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const was = active;
+      active = e.isIntersecting && e.intersectionRatio > 0.1;
+      if (!was && active) t0 = performance.now();
+      if (!active){
+        for (let i = 0; i < COUNT; i++){
+          positions[i*3+0] = (Math.random() - 0.5) * 36;
+          positions[i*3+1] = (Math.random() - 0.5) * 20;
+          positions[i*3+2] = (Math.random() - 0.5) * 14;
+        }
+        geo.attributes.position.needsUpdate = true;
+        pts.rotation.set(0,0,0);
+      }
+    });
+  }, { threshold: [0, 0.1, 0.55] }).observe(document.getElementById('scene-6'));
+
+  function loop(){
+    requestAnimationFrame(loop);
+    if (!active) return;
+    const t = (performance.now() - t0) / 1000;
+
+    if (t < 1.8){
+      for (let i = 0; i < COUNT; i++){
+        positions[i*3+0] += winds[i*3+0] * 20;
+        positions[i*3+1] += winds[i*3+1] * 20;
+        positions[i*3+2] += winds[i*3+2] * 20;
+        if (positions[i*3+0] >  20) positions[i*3+0] = -20;
+        if (positions[i*3+0] < -20) positions[i*3+0] =  20;
+        if (positions[i*3+1] >  12) positions[i*3+1] = -12;
+        if (positions[i*3+1] < -12) positions[i*3+1] =  12;
+      }
+    } else if (t < 3.6){
+      const k = Math.min(1, (t - 1.8) / 1.8);
+      const ease = 1 - Math.pow(1 - k, 3);
+      for (let i = 0; i < COUNT; i++){
+        positions[i*3+0] += (targets[i*3+0] - positions[i*3+0]) * (ease * 0.18);
+        positions[i*3+1] += (targets[i*3+1] - positions[i*3+1]) * (ease * 0.18);
+        positions[i*3+2] += (targets[i*3+2] - positions[i*3+2]) * (ease * 0.18);
+      }
+    }
+    geo.attributes.position.needsUpdate = true;
+
+    if (t >= 2.6){
+      pts.rotation.y += 0.004;
+      pts.rotation.x = Math.sin(t * 0.2) * 0.1;
+    }
+    renderer.render(scene, camera);
+  }
+  loop();
+})();
+
+</script>
+
+</body>
+</html>
